@@ -69,6 +69,8 @@ export interface TimelineEntry {
   /** Bracketed values render in the "fill me in" style. */
   role: string;
   org: string;
+  /** Optional link for the organisation, e.g. the employer's website. */
+  url?: string;
   meta?: string;
   when: string;
   description: string;

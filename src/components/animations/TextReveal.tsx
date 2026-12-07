@@ -17,6 +17,10 @@ interface Props {
 /**
  * Character-by-character reveal from behind a mask. The full string stays in the
  * accessibility tree as one label, so a screen reader never spells it out.
+ *
+ * `whitespace-nowrap` is load-bearing: every character is its own inline-block,
+ * which the browser treats as a break opportunity, so without it a word like
+ * "NIKHIL" happily wraps to "NIK / HIL" once the text outgrows its column.
  */
 export function TextReveal({ text, delay = 0, stagger = 0.055, className }: Props) {
   const reduced = useReducedMotion();
@@ -27,7 +31,7 @@ export function TextReveal({ text, delay = 0, stagger = 0.055, className }: Prop
   }
 
   return (
-    <span className={cn('block overflow-hidden', className)} aria-label={text}>
+    <span className={cn('block overflow-hidden whitespace-nowrap', className)} aria-label={text}>
       {chars.map((c, i) => (
         <motion.span
           key={`${c}-${i}`}

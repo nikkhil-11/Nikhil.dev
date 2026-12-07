@@ -1,5 +1,3 @@
-import { PencilLine } from 'lucide-react';
-
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ScrollReveal } from '@/components/animations/ScrollReveal';
 import { Fillable } from '@/components/ui/Placeholder';
@@ -25,9 +23,10 @@ export function Experience() {
 
       <div className="shell">
         <SectionHeading eyebrow="Experience & Journey" title="The" accent="Timeline.">
-          Still scaffolding: every role, school and certificate below is a blank for you
-          to fill — nothing has been invented on your behalf. The one real value is your
-          start date, counted from <code className="font-mono text-[0.92em] text-violet">CAREER_START</code>.
+          A BCA, then one employer from my first day in the industry to now. Short, and
+          all of it real — the tenure counts itself forward from{' '}
+          <code className="font-mono text-[0.92em] text-violet">CAREER_START</code>, so the
+          number below is never a stale one I forgot to update.
         </SectionHeading>
 
         <div className="grid grid-cols-12 gap-[clamp(14px,2vw,22px)]">
@@ -62,7 +61,19 @@ export function Experience() {
                   </h3>
 
                   <p className="flex flex-wrap items-center gap-2 text-[0.9rem] text-muted">
-                    <Fillable value={e.org} />
+                    {e.url ? (
+                      <a
+                        className="underline decoration-line-soft decoration-1 underline-offset-[5px]
+                                   transition-colors hover:text-accent hover:decoration-accent/60"
+                        href={e.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {e.org}
+                      </a>
+                    ) : (
+                      <Fillable value={e.org} />
+                    )}
                     {e.meta ? (
                       <>
                         <span aria-hidden="true" className="opacity-50">·</span>
@@ -79,17 +90,6 @@ export function Experience() {
             );
           })}
         </div>
-
-        <p className="mt-[clamp(24px,3vw,34px)] flex items-center gap-2.5 rounded-[14px]
-                      border border-dashed border-violet/40 bg-violet/5 px-[18px] py-3.5
-                      text-[0.86rem] text-muted">
-          <PencilLine className="h-4 w-4 shrink-0 text-violet" strokeWidth={1.8} />
-          <span>
-            Every <span className="placeholder-token">[bracketed]</span> value lives in one
-            place — <code className="font-mono text-[0.9em] text-violet">src/data/experience.ts</code>
-            {' '}— so filling this in is a single edit, not a hunt through markup.
-          </span>
-        </p>
       </div>
     </section>
   );

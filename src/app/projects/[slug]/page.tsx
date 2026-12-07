@@ -103,6 +103,90 @@ export default async function CaseStudyPage({ params }: Params) {
   const index = projects.findIndex((p) => p.slug === project.slug);
   const next = projects[(index + 1) % projects.length];
 
+  /**
+   * Sections are numbered by position, not hardcoded, and a section with
+   * nothing honest to say is dropped rather than filled. Challenges, results
+   * and screenshots only exist once the work has actually been recorded.
+   */
+  const blocks = ([
+    { heading: 'Project overview', content: <Paras items={study.overview} /> },
+    { heading: 'Problem statement', content: <Paras items={study.problem} /> },
+    { heading: 'Proposed solution', content: <Paras items={study.solution} /> },
+    {
+      heading: 'Technology stack',
+      content: (
+        <div className="flex flex-wrap gap-[7px]">
+          {project.stack.map((s) => (
+            <span key={s}
+                  className="mono-label rounded-full border border-line bg-card
+                             px-3.5 py-[7px] text-[0.6rem] text-muted">
+              {s}
+            </span>
+          ))}
+        </div>
+      ),
+    },
+    { heading: 'Development process', content: <Steps items={study.process} /> },
+    { heading: 'Key features', content: <Bullets items={study.features} /> },
+    study.screenshots > 0 && {
+      heading: 'Screenshots',
+      content: (
+        <>
+          <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(200px,1fr))]">
+            {Array.from({ length: study.screenshots }, (_, i) => (
+              <div key={i}
+                   className="grid aspect-[16/10] place-content-center justify-items-center
+                              gap-2 rounded-[14px] border border-dashed border-white/[0.17]
+                              text-muted
+                              [background:linear-gradient(160deg,rgba(21,24,33,0.9),rgba(16,18,24,0.4))]">
+                <ImageIcon className="h-6 w-6 opacity-50" strokeWidth={1.6} />
+                <span className="mono-label text-[0.56rem]">Screenshot {i + 1}</span>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3.5 text-muted">
+            Drop real captures in here — swap the placeholders for{' '}
+            <code className="font-mono text-[0.9em] text-violet">next/image</code> and the
+            grid takes any aspect ratio.
+          </p>
+        </>
+      ),
+    },
+    study.challenges.length > 0 && {
+      heading: 'Challenges & solutions',
+      content: <Steps items={study.challenges} />,
+    },
+    study.results.length > 0 && {
+      heading: 'Results',
+      content: <Paras items={study.results} />,
+    },
+    {
+      heading: 'Live project & source',
+      content: (
+        <div className="flex flex-wrap gap-3">
+          {project.demoUrl ? (
+            <Button href={project.demoUrl} variant="accent" external>Live Project</Button>
+          ) : (
+            <span className="mono-label inline-flex items-center gap-2.5 rounded-full
+                             border border-dashed border-line px-[18px] py-3.5
+                             text-[0.6rem] text-muted">
+              Live URL not set
+            </span>
+          )}
+          {project.repoUrl ? (
+            <Button href={project.repoUrl} external>Source Code</Button>
+          ) : (
+            <span className="mono-label inline-flex items-center gap-2.5 rounded-full
+                             border border-dashed border-line px-[18px] py-3.5
+                             text-[0.6rem] text-muted">
+              Repository URL not set
+            </span>
+          )}
+        </div>
+      ),
+    },
+  ] as const).filter(Boolean) as { heading: string; content: React.ReactNode }[];
+
   return (
     <PageTransition>
       <article className="shell relative z-[1] pb-[clamp(60px,10vw,120px)]
@@ -144,70 +228,11 @@ export default async function CaseStudyPage({ params }: Params) {
           </dl>
         </header>
 
-        <Block number="01" heading="Project overview"><Paras items={study.overview} /></Block>
-        <Block number="02" heading="Problem statement"><Paras items={study.problem} /></Block>
-        <Block number="03" heading="Proposed solution"><Paras items={study.solution} /></Block>
-
-        <Block number="04" heading="Technology stack">
-          <div className="flex flex-wrap gap-[7px]">
-            {project.stack.map((s) => (
-              <span key={s}
-                    className="mono-label rounded-full border border-line bg-card
-                               px-3.5 py-[7px] text-[0.6rem] text-muted">
-                {s}
-              </span>
-            ))}
-          </div>
-        </Block>
-
-        <Block number="05" heading="Development process"><Steps items={study.process} /></Block>
-        <Block number="06" heading="Key features"><Bullets items={study.features} /></Block>
-
-        <Block number="07" heading="Screenshots">
-          <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(200px,1fr))]">
-            {Array.from({ length: study.screenshots }, (_, i) => (
-              <div key={i}
-                   className="grid aspect-[16/10] place-content-center justify-items-center
-                              gap-2 rounded-[14px] border border-dashed border-white/[0.17]
-                              text-muted
-                              [background:linear-gradient(160deg,rgba(21,24,33,0.9),rgba(16,18,24,0.4))]">
-                <ImageIcon className="h-6 w-6 opacity-50" strokeWidth={1.6} />
-                <span className="mono-label text-[0.56rem]">Screenshot {i + 1}</span>
-              </div>
-            ))}
-          </div>
-          <p className="mt-3.5 text-muted">
-            Drop real captures in here — swap the placeholders for{' '}
-            <code className="font-mono text-[0.9em] text-violet">next/image</code> and the
-            grid takes any aspect ratio.
-          </p>
-        </Block>
-
-        <Block number="08" heading="Challenges & solutions"><Steps items={study.challenges} /></Block>
-        <Block number="09" heading="Results"><Paras items={study.results} /></Block>
-
-        <Block number="10" heading="Live project & source">
-          <div className="flex flex-wrap gap-3">
-            {project.demoUrl ? (
-              <Button href={project.demoUrl} variant="accent" external>Live Project</Button>
-            ) : (
-              <span className="mono-label inline-flex items-center gap-2.5 rounded-full
-                               border border-dashed border-line px-[18px] py-3.5
-                               text-[0.6rem] text-muted">
-                Live URL not set
-              </span>
-            )}
-            {project.repoUrl ? (
-              <Button href={project.repoUrl} external>Source Code</Button>
-            ) : (
-              <span className="mono-label inline-flex items-center gap-2.5 rounded-full
-                               border border-dashed border-line px-[18px] py-3.5
-                               text-[0.6rem] text-muted">
-                Repository URL not set
-              </span>
-            )}
-          </div>
-        </Block>
+        {blocks.map((b, i) => (
+          <Block key={b.heading} number={String(i + 1).padStart(2, '0')} heading={b.heading}>
+            {b.content}
+          </Block>
+        ))}
 
         <nav aria-label="More work"
              className="mt-[clamp(48px,7vw,86px)] border-t border-line-soft pt-[clamp(28px,4vw,44px)]">

@@ -6,7 +6,7 @@ A futuristic, animated portfolio for a MERN Stack Developer.
 Framer Motion 12 · GSAP 3 · Lenis · React Three Fiber 9 · Lucide
 
 Verified before hand-off: `tsc --noEmit` clean, `eslint .` clean, `next build`
-green with all five case-study routes prerendered, and `npm audit` reporting
+green with both case-study routes prerendered, and `npm audit` reporting
 zero vulnerabilities.
 
 ## Run it
@@ -100,8 +100,8 @@ src/
 
 ## Before you ship
 
-1. Replace the five placeholder projects with real work, or delete the ones you do
-   not need.
+1. Add further projects alongside the two live ones in `src/data/projects.ts`, and fill
+   in the empty `challenges` / `results` arrays once you have something measured.
 2. Fill in `site.links` and the timeline brackets.
 3. Add a portrait (4:5) and real project screenshots.
 4. Add an Open Graph image at `public/og.png` and reference it in `layout.tsx`.

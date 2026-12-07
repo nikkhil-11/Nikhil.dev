@@ -46,7 +46,8 @@ export function Hero() {
 
       <div className="shell grid flex-1 items-center gap-[clamp(32px,5vw,72px)]
                       lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)]">
-        <div>
+        {/* container-type lets the wordmark below size to this column, not the viewport. */}
+        <div className="[container-type:inline-size]">
           <div style={rise(1.05)}
                className="mb-[22px] inline-flex items-center gap-2.5 rounded-full border
                           border-line bg-accent/[0.045] py-1.5 pl-2 pr-3.5">
@@ -64,7 +65,9 @@ export function Hero() {
 
           <h1
             aria-label={site.name}
-            className="mb-[clamp(20px,3vw,30px)] text-[clamp(3.4rem,13.2vw,9.5rem)]
+            /* 24cqw, not vw: "NIKHIL" measures 4.06em wide, so it only clears this
+               column when the type stays under ~24.6% of the column's own width. */
+            className="mb-[clamp(20px,3vw,30px)] text-[clamp(3.4rem,24cqw,9.5rem)]
                        font-black leading-[0.84] tracking-[-0.055em]"
             style={{ fontStretch: '118%' }}
           >

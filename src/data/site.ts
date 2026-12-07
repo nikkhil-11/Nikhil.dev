@@ -24,7 +24,7 @@ export const site = {
   meta: [
     { label: 'Focus', value: 'MERN web apps' },
     { label: 'Stack', value: 'MongoDB · Express · React · Node' },
-    { label: 'Based in', value: '[your city]' },
+    { label: 'Based in', value: 'Mohali, India' },
   ],
 
   email: 'hello@example.com',
@@ -55,7 +55,7 @@ export const about = {
     { label: 'Databases', value: 'PostgreSQL · MongoDB' },
     /** Derived from CAREER_START in src/lib/tenure.ts — never edit by hand. */
     { label: 'Experience', value: `${formatTenure()} (since ${startedLabel()})` },
-    { label: 'Timezone', value: '[your timezone]' },
+    { label: 'Timezone', value: 'IST (UTC+5:30)' },
   ],
   creeds: [
     {

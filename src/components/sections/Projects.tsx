@@ -28,9 +28,9 @@ export function Projects() {
           title="Turning Ideas Into"
           accent="Digital Reality."
         >
-          Five placeholder builds, each with a full case study attached. Replace the
-          copy, previews and links in <code className="font-mono text-[0.85em] text-violet">
-          src/data/projects.ts</code> and the cards update themselves.
+          Two live builds, each with a full case study behind it. Everything — copy,
+          previews and links — lives in <code className="font-mono text-[0.85em] text-violet">
+          src/data/projects.ts</code>, and the cards update themselves.
         </SectionHeading>
 
         <ScrollReveal>

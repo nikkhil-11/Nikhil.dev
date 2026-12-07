@@ -1,59 +1,45 @@
 import type { TimelineEntry } from '@/types';
-import { startedLabel } from '@/lib/tenure';
+import { formatTenure, startedLabel } from '@/lib/tenure';
 
 /**
- * Scaffolding. Every bracketed value is a blank for you to fill; no employers,
- * degrees or certificates have been invented. The one real date is the start of
- * the current role, which comes from CAREER_START in src/lib/tenure.ts.
+ * Every entry here is real — no invented employers, degrees or certificates.
+ * The start date of the current role comes from CAREER_START in
+ * src/lib/tenure.ts, so the tenure never goes stale.
+ *
+ * Add a certification or milestone later by pushing another TimelineEntry with
+ * kind: 'certification' | 'milestone'; the section renders whatever is in here.
  */
 export const timeline: TimelineEntry[] = [
   {
     id: 'role-current',
     kind: 'experience',
-    role: '[Your most recent role]',
-    org: '[Company or client]',
-    meta: '[Location / Remote]',
+    role: 'MERN Stack Developer',
+    org: 'CWC Technologies Private Limited',
+    url: 'https://cwctechnologies.in/',
+    meta: 'Mohali, India',
     when: `${startedLabel()} — Present`,
     description:
-      'Describe what you owned, what you built, and what changed because you were ' +
-      'there. Two or three sentences is plenty — specifics beat adjectives.',
-    stack: ['Add', 'Your', 'Stack'],
+      'My first and current role, and the whole of my professional experience to ' +
+      `date — ${formatTenure()} and counting. CWC Technologies is an IT solutions ` +
+      'company building custom web and mobile software for clients across ' +
+      'manufacturing, logistics, healthcare and finance. I work on the web side: ' +
+      'building client-facing applications end to end, from interface to API to ' +
+      'database, and maintaining them once they ship.',
+    stack: ['React', 'Next.js', 'TypeScript', 'Node.js', 'Express', 'MongoDB'],
     wide: true,
-  },
-  {
-    id: 'role-previous',
-    kind: 'experience',
-    role: '[Previous role]',
-    org: '[Company or client]',
-    when: '[start] — [end]',
-    description:
-      'A second slot for an earlier position, internship or freelance engagement. ' +
-      'Delete the entry if you do not need it.',
   },
   {
     id: 'education',
     kind: 'education',
-    role: '[Degree or programme]',
-    org: '[Institution]',
-    when: '[years]',
-    description: 'Course, specialisation, anything notable you worked on while studying.',
-  },
-  {
-    id: 'certification',
-    kind: 'certification',
-    role: '[Certificate name]',
-    org: '[Issuing organisation]',
-    when: '[year]',
-    description: 'Add the credential ID or a verification link if you have one.',
-  },
-  {
-    id: 'milestone',
-    kind: 'milestone',
-    role: '[A moment worth marking]',
-    org: '[Context]',
-    when: '[year]',
+    role: 'BCA — Bachelor of Computer Applications',
+    org: 'Sri Guru Gobind Singh College, Sector 26, Chandigarh',
+    url: 'https://sggscollege.ac.in/',
+    meta: 'Affiliated to Panjab University',
+    when: '2022 — 2025',
     description:
-      'First deployment, first paid project, a talk, an open-source contribution ' +
-      'that got merged.',
+      'A three-year undergraduate computer applications degree: programming ' +
+      'fundamentals, data structures, databases and web development. Where the ' +
+      'groundwork for the stack I now build on was laid.',
+    wide: true,
   },
 ];
