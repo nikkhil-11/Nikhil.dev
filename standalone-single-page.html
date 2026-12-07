@@ -1,0 +1,2661 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikhil Dev — MERN Stack Developer</title>
+<meta name="description" content="Nikhil Dev builds modern, scalable web applications across the MERN stack. Engineering digital experiences, building what's next.">
+<meta property="og:title" content="Nikhil Dev — MERN Stack Developer">
+<meta property="og:description" content="Engineering Digital Experiences. Building What's Next.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* NIKHIL.DEV — engineered-studio direction. Near-black ground, electric lime signal,
+   violet depth. Asymmetric 12-col grid with a persistent mono metadata rail at left. */
+:root{
+  --bg:#08090D; --bg-2:#101218; --card:#151821;
+  --text:#F5F5F7; --muted:#9298A5;
+  --accent:#B8FF45; --accent-2:#7865FF;
+  --border:rgba(255,255,255,.10); --border-2:rgba(255,255,255,.055);
+  --display:"Archivo","Archivo Black",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --gut:clamp(18px,4.5vw,64px); --rail:clamp(0px,6vw,96px);
+  --ease:cubic-bezier(.19,1,.22,1); --col:1280px;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-weight:400;
+  font-size:clamp(15px,.4vw + 14px,17px);line-height:1.65;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;font-synthesis-weight:none}
+img,svg,canvas{display:block;max-width:100%}
+h1,h2,h3,h4{font-family:var(--display);font-weight:800;line-height:.92;letter-spacing:-.03em;
+  text-wrap:balance;margin:0;font-stretch:112%}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.mono{font-family:var(--mono);font-size:.69rem;letter-spacing:.17em;text-transform:uppercase;font-weight:500}
+.wrap{max-width:var(--col);margin:0 auto;padding:0 var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<a class="skiplink" href="#main">Skip to content</a>
+<style>
+.skiplink{position:fixed;top:10px;left:10px;z-index:400;padding:10px 16px;background:var(--accent);
+  color:#0A0C07;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+  border-radius:8px;transform:translateY(-200%);transition:transform .25s var(--ease)}
+.skiplink:focus{transform:none}
+</style>
+
+<!-- ───────── LOADER : self-dismissing in CSS so it can never trap the page ───────── -->
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-mark">
+    <span class="boot-n">N</span><span class="boot-dot"></span>
+  </div>
+  <div class="boot-bar"><i></i></div>
+  <div class="boot-label mono">Initialising</div>
+</div>
+<style>
+.boot{position:fixed;inset:0;z-index:300;display:grid;place-content:center;justify-items:center;gap:22px;
+  background:var(--bg);animation:bootOut .6s var(--ease) 1.15s forwards}
+.boot-mark{position:relative;width:64px;height:64px;display:grid;place-content:center;
+  border:1px solid var(--border);border-radius:16px;overflow:hidden;
+  animation:bootMark .9s var(--ease) both}
+.boot-mark::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 35%,rgba(184,255,69,.35) 50%,transparent 65%);
+  animation:bootSweep 1.1s var(--ease) .15s both}
+.boot-n{font-family:var(--display);font-weight:900;font-size:2rem;letter-spacing:-.05em;font-stretch:118%}
+.boot-dot{position:absolute;right:11px;bottom:13px;width:5px;height:5px;border-radius:50%;background:var(--accent);
+  animation:bootDot .5s var(--ease) .5s both}
+.boot-bar{width:132px;height:2px;background:var(--border);border-radius:2px;overflow:hidden}
+.boot-bar i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;
+  animation:bootFill 1.1s var(--ease) both}
+.boot-label{color:var(--muted);animation:bootFade .5s ease .2s both}
+@keyframes bootOut{to{opacity:0;visibility:hidden}}
+@keyframes bootMark{from{opacity:0;transform:translateY(14px) scale(.9)}}
+@keyframes bootSweep{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+@keyframes bootDot{from{opacity:0;transform:scale(0)}}
+@keyframes bootFill{from{transform:scaleX(0)}}
+@keyframes bootFade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.boot{display:none}}
+</style>
+
+<!-- ───────── AMBIENT FIELD : moving grid, drifting light, particles ───────── -->
+<div class="field" aria-hidden="true">
+  <div class="field-grid"></div>
+  <div class="field-glow field-glow--a"></div>
+  <div class="field-glow field-glow--b"></div>
+  <div class="field-dust">
+    <i style="--x:8%;--d:0s;--t:19s"></i><i style="--x:21%;--d:-4s;--t:24s"></i>
+    <i style="--x:37%;--d:-9s;--t:21s"></i><i style="--x:52%;--d:-2s;--t:27s"></i>
+    <i style="--x:66%;--d:-13s;--t:18s"></i><i style="--x:79%;--d:-6s;--t:25s"></i>
+    <i style="--x:91%;--d:-16s;--t:22s"></i>
+  </div>
+  <div class="field-vig"></div>
+</div>
+<style>
+.field{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.field-grid{position:absolute;inset:-60px;opacity:.5;
+  background-image:linear-gradient(var(--border-2) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--border-2) 1px,transparent 1px);
+  background-size:64px 64px;animation:gridDrift 26s linear infinite;
+  mask-image:radial-gradient(ellipse 85% 70% at 50% 35%,#000 20%,transparent 78%)}
+@keyframes gridDrift{to{transform:translate3d(64px,64px,0)}}
+.field-glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;will-change:transform}
+.field-glow--a{width:46vw;height:46vw;left:-10vw;top:-8vw;
+  background:radial-gradient(circle,rgba(120,101,255,.75),transparent 68%);animation:floatA 24s ease-in-out infinite}
+.field-glow--b{width:38vw;height:38vw;right:-8vw;top:26vh;
+  background:radial-gradient(circle,rgba(184,255,69,.26),transparent 68%);animation:floatB 31s ease-in-out infinite}
+@keyframes floatA{50%{transform:translate3d(7vw,9vh,0) scale(1.14)}}
+@keyframes floatB{50%{transform:translate3d(-6vw,-7vh,0) scale(1.1)}}
+.field-dust i{position:absolute;left:var(--x);bottom:-10px;width:2px;height:2px;border-radius:50%;
+  background:var(--accent);opacity:.5;animation:dust var(--t) linear var(--d) infinite}
+@keyframes dust{to{transform:translate3d(26px,-104vh,0);opacity:0}}
+.field-vig{position:absolute;inset:0;
+  background:radial-gradient(ellipse 120% 80% at 50% 0%,transparent 42%,var(--bg) 100%)}
+@media (max-width:760px){.field-glow{filter:blur(60px);opacity:.26}.field-dust{display:none}}
+</style>
+
+<!-- ───────── SCROLL PROGRESS ───────── -->
+<div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+<style>
+.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:120;background:rgba(255,255,255,.05)}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent-2),var(--accent));
+  box-shadow:0 0 12px rgba(184,255,69,.5)}
+</style>
+
+<!-- ───────── CUSTOM CURSOR (desktop pointers only) ───────── -->
+<div class="cur" id="curRing" aria-hidden="true"></div>
+<div class="cur-dot" id="curDot" aria-hidden="true"></div>
+<style>
+.cur,.cur-dot{position:fixed;top:0;left:0;z-index:250;pointer-events:none;opacity:0;
+  border-radius:50%;transition:opacity .3s ease}
+.cur{width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(184,255,69,.6);
+  transition:opacity .3s ease,width .25s var(--ease),height .25s var(--ease),
+             margin .25s var(--ease),background-color .25s ease,border-color .25s ease}
+.cur-dot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:var(--accent)}
+body.cur-on .cur,body.cur-on .cur-dot{opacity:1}
+body.cur-on.cur-grow .cur{width:60px;height:60px;margin:-30px 0 0 -30px;
+  background:rgba(184,255,69,.1);border-color:var(--accent)}
+body.cur-on .cur-lbl{opacity:1}
+.cur-lbl{position:fixed;top:0;left:0;z-index:251;pointer-events:none;opacity:0;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:#0A0C07;background:var(--accent);padding:5px 9px;border-radius:99px;
+  transform:translate(16px,16px);transition:opacity .2s ease}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
+  .cur,.cur-dot,.cur-lbl{display:none}}
+</style>
+
+<!-- ───────── NAVIGATION ───────── -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Nikhil Dev, home">
+      <span class="brand-box">N</span>
+      <span class="brand-txt">NIKHIL<span class="brand-dot">.</span>DEV</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Sections">
+      <span class="nav-pill" id="navPill" aria-hidden="true"></span>
+      <a href="#top" data-nav="top" class="is-on">Home</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#expertise" data-nav="expertise">Expertise</a>
+      <a href="#work" data-nav="work">Projects</a>
+      <a href="#experience" data-nav="experience">Experience</a>
+    </nav>
+
+    <div class="nav-right">
+      <a class="btn btn--sm btn--accent mag" href="#contact" data-cursor="Say hi">
+        <span>Contact</span>
+      </a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="sheet" aria-label="Open menu">
+        <i></i><i></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <nav class="sheet-nav" aria-label="Sections">
+    <a href="#top"><span class="mono">01</span>Home</a>
+    <a href="#about"><span class="mono">02</span>About</a>
+    <a href="#expertise"><span class="mono">03</span>Expertise</a>
+    <a href="#work"><span class="mono">04</span>Projects</a>
+    <a href="#process"><span class="mono">05</span>Process</a>
+    <a href="#experience"><span class="mono">06</span>Experience</a>
+    <a href="#code"><span class="mono">07</span>Activity</a>
+    <a href="#contact"><span class="mono">08</span>Contact</a>
+  </nav>
+  <div class="sheet-foot">
+    <span class="mono">Open to opportunities</span>
+    <a class="mono sheet-mail" href="mailto:hello@example.com">hello@example.com</a>
+  </div>
+</div>
+
+<style>
+.nav{position:fixed;top:0;left:0;right:0;z-index:140;padding:14px var(--gut) 0;
+  transition:padding .4s var(--ease);animation:navIn .7s var(--ease) .95s both}
+@keyframes navIn{from{opacity:0;transform:translateY(-18px)}}
+.nav-inner{max-width:var(--col);margin:0 auto;display:flex;align-items:center;gap:18px;
+  padding:9px 10px 9px 14px;border-radius:99px;border:1px solid transparent;
+  transition:background-color .4s var(--ease),border-color .4s var(--ease),backdrop-filter .4s var(--ease)}
+.nav.is-stuck .nav-inner{background:rgba(16,18,24,.72);border-color:var(--border);
+  backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%)}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;flex-shrink:0}
+.brand-box{width:30px;height:30px;display:grid;place-content:center;border-radius:9px;
+  background:var(--accent);color:#0A0C07;font-family:var(--display);font-weight:900;font-size:.95rem;
+  font-stretch:118%;transition:transform .4s var(--ease)}
+.brand:hover .brand-box{transform:rotate(-8deg) scale(1.06)}
+.brand-txt{font-family:var(--display);font-weight:800;font-size:.9rem;letter-spacing:.01em;font-stretch:108%}
+.brand-dot{color:var(--accent)}
+.nav-links{position:relative;display:flex;gap:2px}
+.nav-links a{position:relative;z-index:1;padding:8px 14px;border-radius:99px;font-size:.84rem;
+  color:var(--muted);transition:color .3s ease}
+.nav-links a:hover,.nav-links a.is-on{color:var(--text)}
+.nav-pill{position:absolute;top:0;height:100%;border-radius:99px;background:rgba(255,255,255,.07);
+  opacity:0;transition:transform .45s var(--ease),width .45s var(--ease),opacity .3s ease}
+.nav-right{display:flex;align-items:center;gap:10px}
+@media (max-width:980px){.nav-links{display:none}}
+
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px 26px;border-radius:99px;border:1px solid var(--border);font-weight:500;font-size:.9rem;
+  overflow:hidden;transition:border-color .3s ease,color .3s ease,transform .5s var(--ease)}
+.btn span{position:relative;z-index:1}
+.btn::before{content:"";position:absolute;inset:0;background:var(--accent);
+  transform:translateY(101%);transition:transform .45s var(--ease)}
+.btn:hover::before{transform:none}
+.btn:hover{color:#0A0C07;border-color:var(--accent)}
+.btn--sm{padding:9px 18px;font-size:.82rem}
+.btn--accent{background:var(--accent);color:#0A0C07;border-color:var(--accent);font-weight:600}
+.btn--accent::before{background:var(--text)}
+.btn--accent:hover{color:#08090D;border-color:var(--text)}
+.btn svg{position:relative;z-index:1;width:15px;height:15px;flex:0 0 auto}
+
+.burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);
+  flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger i{display:block;width:15px;height:1.5px;background:var(--text);border-radius:2px;
+  transition:transform .35s var(--ease),opacity .2s ease}
+.burger[aria-expanded="true"] i:first-child{transform:translateY(3.25px) rotate(45deg)}
+.burger[aria-expanded="true"] i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+@media (max-width:980px){.burger{display:flex}}
+
+.sheet{position:fixed;inset:0;z-index:135;background:rgba(8,9,13,.96);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;justify-content:center;gap:34px;padding:96px var(--gut) 40px;
+  animation:sheetIn .45s var(--ease) both}
+.sheet[hidden]{display:none}
+@keyframes sheetIn{from{opacity:0;clip-path:inset(0 0 100% 0)}}
+.sheet-nav{display:flex;flex-direction:column;gap:2px}
+.sheet-nav a{display:flex;align-items:baseline;gap:16px;padding:12px 0;
+  font-family:var(--display);font-weight:800;font-size:clamp(2rem,10vw,3.2rem);font-stretch:108%;
+  letter-spacing:-.035em;border-bottom:1px solid var(--border-2);
+  animation:sheetItem .5s var(--ease) both}
+.sheet-nav a span{color:var(--accent);font-size:.62rem;flex:0 0 auto}
+.sheet-nav a:nth-child(1){animation-delay:.06s}.sheet-nav a:nth-child(2){animation-delay:.1s}
+.sheet-nav a:nth-child(3){animation-delay:.14s}.sheet-nav a:nth-child(4){animation-delay:.18s}
+.sheet-nav a:nth-child(5){animation-delay:.22s}.sheet-nav a:nth-child(6){animation-delay:.26s}
+.sheet-nav a:nth-child(7){animation-delay:.3s}.sheet-nav a:nth-child(8){animation-delay:.34s}
+@keyframes sheetItem{from{opacity:0;transform:translateY(22px)}}
+.sheet-foot{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;color:var(--muted)}
+.sheet-mail{color:var(--accent)}
+</style>
+
+<main id="main">
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="top" data-section="top">
+  <span class="rail mono" aria-hidden="true">01 — Index</span>
+
+  <div class="hero-grid wrap">
+    <div class="hero-copy">
+      <div class="avail" style="--d:1.05s">
+        <span class="avail-dot"><i></i></span>
+        <span class="mono">Available for new projects</span>
+      </div>
+
+      <p class="hero-role mono" style="--d:1.15s">MERN Stack Developer<span class="hero-sep">/</span>Next.js · TypeScript</p>
+
+      <h1 class="hero-name" aria-label="Nikhil Dev">
+        <span class="hero-word">
+          <span class="ch" style="--i:0">N</span><span class="ch" style="--i:1">I</span><span class="ch" style="--i:2">K</span><span class="ch" style="--i:3">H</span><span class="ch" style="--i:4">I</span><span class="ch" style="--i:5">L</span>
+        </span>
+        <span class="hero-word hero-word--2">
+          <span class="ch" style="--i:6">D</span><span class="ch" style="--i:7">E</span><span class="ch" style="--i:8">V</span>
+        </span>
+      </h1>
+
+      <h2 class="hero-line" style="--d:1.5s">
+        <span>I Build Digital</span>
+        <span>Experiences That <em>Matter.</em></span>
+      </h2>
+
+      <p class="hero-intro" style="--d:1.62s">
+        I design and engineer end-to-end web applications — React and Next.js on the
+        front, Node and Express behind it, Postgres and MongoDB underneath. Clean
+        architecture, measured performance, interfaces that feel considered.
+      </p>
+
+      <div class="hero-cta" style="--d:1.74s">
+        <a class="btn btn--accent mag" href="#work" data-cursor="View">
+          <span>Explore My Work</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a class="btn mag" href="#contact" data-cursor="Talk"><span>Let's Talk</span></a>
+      </div>
+
+      <dl class="hero-meta" style="--d:1.86s">
+        <div><dt class="mono">Focus</dt><dd>MERN web apps</dd></div>
+        <div><dt class="mono">Stack</dt><dd>MongoDB · Express · React · Node</dd></div>
+        <div><dt class="mono">Based in</dt><dd><span class="ph">[your city]</span></dd></div>
+      </dl>
+    </div>
+
+    <div class="hero-visual" style="--d:1.3s">
+      <div class="orb">
+        <canvas id="orb" aria-hidden="true"></canvas>
+        <div class="orb-ring" aria-hidden="true"></div>
+        <div class="orb-hud mono" aria-hidden="true">
+          <span>geo.icosphere</span><span id="orbFps">— fps</span>
+        </div>
+        <p class="sr">Decorative rotating wireframe sphere that reacts to cursor movement.</p>
+      </div>
+      <div class="hero-chips" aria-hidden="true">
+        <span class="chip mono" style="--t:0s">React</span>
+        <span class="chip mono" style="--t:-2.4s">Node</span>
+        <span class="chip mono" style="--t:-4.8s">TypeScript</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-tape" aria-hidden="true">
+    <div class="tape-track">
+      <span>Next.js</span><span>·</span><span>React</span><span>·</span><span>TypeScript</span><span>·</span>
+      <span>Node.js</span><span>·</span><span>Express</span><span>·</span><span>MongoDB</span><span>·</span>
+      <span>PostgreSQL</span><span>·</span><span>Tailwind</span><span>·</span><span>REST APIs</span><span>·</span>
+      <span>Next.js</span><span>·</span><span>React</span><span>·</span><span>TypeScript</span><span>·</span>
+      <span>Node.js</span><span>·</span><span>Express</span><span>·</span><span>MongoDB</span><span>·</span>
+      <span>PostgreSQL</span><span>·</span><span>Tailwind</span><span>·</span><span>REST APIs</span><span>·</span>
+    </div>
+  </div>
+
+  <a class="scroll-cue mono" href="#about" aria-label="Scroll to about">
+    <span>Scroll</span><i></i>
+  </a>
+</section>
+
+<style>
+.rail{position:absolute;left:calc(var(--gut) * .34);top:clamp(140px,22vh,230px);
+  writing-mode:vertical-rl;color:var(--muted);opacity:.55;letter-spacing:.3em;z-index:2}
+@media (max-width:1180px){.rail{display:none}}
+
+.hero{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;
+  justify-content:center;padding:118px 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  gap:clamp(32px,5vw,72px);align-items:center;width:100%;flex:1}
+@media (max-width:980px){
+  .hero{min-height:0;padding-top:104px}
+  .hero-grid{grid-template-columns:1fr;gap:38px}
+}
+
+.rise{animation:rise .85s var(--ease) var(--d,0s) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.avail,.hero-role,.hero-line,.hero-intro,.hero-cta,.hero-meta,.hero-visual{
+  animation:rise .85s var(--ease) var(--d,0s) both}
+
+.avail{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 8px;margin-bottom:22px;
+  border:1px solid var(--border);border-radius:99px;background:rgba(184,255,69,.045);color:var(--text)}
+.avail-dot{position:relative;width:16px;height:16px;display:grid;place-content:center;flex:0 0 auto}
+.avail-dot i{width:6px;height:6px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 0 rgba(184,255,69,.6);animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(184,255,69,0)}100%{box-shadow:0 0 0 0 rgba(184,255,69,0)}}
+
+.hero-role{color:var(--accent);margin-bottom:14px}
+.hero-sep{color:var(--muted);margin:0 .6em;opacity:.6}
+
+.hero-name{font-size:clamp(3.4rem,13.2vw,9.5rem);font-weight:900;font-stretch:118%;
+  letter-spacing:-.055em;line-height:.84;margin-bottom:clamp(20px,3vw,30px)}
+.hero-word{display:block;overflow:hidden}
+.hero-word--2{color:transparent;-webkit-text-stroke:1.4px rgba(245,245,247,.42);
+  margin-left:.1em;margin-top:-.04em}
+.ch{display:inline-block;animation:chIn .95s var(--ease) calc(.95s + var(--i) * .055s) both}
+@keyframes chIn{from{transform:translateY(105%) rotate(5deg);opacity:0}}
+
+.hero-line{font-size:clamp(1.32rem,3vw,2.3rem);font-weight:700;font-stretch:104%;
+  letter-spacing:-.025em;line-height:1.1;margin-bottom:20px}
+.hero-line span{display:block}
+.hero-line em{font-style:normal;color:var(--accent)}
+
+.hero-intro{color:var(--muted);max-width:46ch;margin-bottom:30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:38px}
+
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px 34px;margin:0;padding-top:24px;
+  border-top:1px solid var(--border-2)}
+@media (max-width:560px){
+  .hero-meta{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+  .hero-meta>div:first-child{grid-column:1 / -1}
+}
+.hero-meta dt{color:var(--muted);margin-bottom:5px}
+.hero-meta dd{margin:0;font-size:.9rem;font-weight:500}
+.ph{color:var(--accent-2);border-bottom:1px dashed rgba(120,101,255,.6);font-size:.86rem}
+
+.hero-visual{position:relative;justify-self:center;width:100%;max-width:560px}
+.orb{position:relative;aspect-ratio:1;border-radius:26px;overflow:hidden;
+  border:1px solid var(--border);background:
+    radial-gradient(circle at 50% 46%,rgba(120,101,255,.2),transparent 62%),
+    linear-gradient(170deg,rgba(21,24,33,.9),rgba(8,9,13,.6))}
+.orb canvas{position:absolute;inset:0;width:100%;height:100%}
+.orb-ring{position:absolute;left:50%;top:50%;width:76%;aspect-ratio:1;margin:-38% 0 0 -38%;
+  border:1px solid rgba(184,255,69,.14);border-radius:50%;animation:spin 34s linear infinite}
+.orb-ring::after{content:"";position:absolute;top:-3px;left:50%;width:5px;height:5px;margin-left:-2.5px;
+  border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orb-hud{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;
+  padding:13px 16px;color:var(--muted);border-top:1px solid var(--border-2);
+  background:linear-gradient(transparent,rgba(8,9,13,.55));font-size:.6rem}
+.orb-hud span:last-child{color:var(--accent);font-variant-numeric:tabular-nums}
+
+.hero-chips{position:absolute;inset:0;pointer-events:none}
+.chip{position:absolute;padding:7px 13px;border-radius:99px;border:1px solid var(--border);
+  background:rgba(21,24,33,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  font-size:.62rem;animation:bob 7s ease-in-out var(--t) infinite}
+.chip:nth-child(1){top:8%;right:-4%}
+.chip:nth-child(2){bottom:20%;left:-6%}
+.chip:nth-child(3){top:44%;right:-9%}
+@keyframes bob{50%{transform:translateY(-11px)}}
+@media (max-width:1100px){.chip:nth-child(1){right:2%}.chip:nth-child(2){left:2%}.chip:nth-child(3){right:0}}
+@media (max-width:620px){.hero-chips{display:none}}
+
+.hero-tape{margin-top:clamp(34px,6vh,62px);padding:13px 0;overflow:hidden;
+  border-top:1px solid var(--border-2);border-bottom:1px solid var(--border-2);
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+  animation:rise .85s var(--ease) 1.95s both}
+.tape-track{display:flex;gap:26px;width:max-content;animation:tape 42s linear infinite;
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.tape-track span:nth-child(even){color:var(--accent);opacity:.7}
+@keyframes tape{to{transform:translateX(-50%)}}
+
+.scroll-cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);
+  display:none;align-items:center;gap:9px;color:var(--muted);animation:rise .8s var(--ease) 2.1s both}
+.scroll-cue i{display:block;width:1px;height:26px;background:linear-gradient(var(--accent),transparent);
+  animation:cue 1.9s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(.2);transform-origin:top}60%,100%{transform:scaleY(1);transform-origin:top;opacity:0}}
+@media (min-width:981px) and (min-height:720px){.scroll-cue{display:flex}}
+</style>
+
+<style>
+/* ── shared section + scroll-reveal scaffolding ───────────────────────────────
+   Content is visible at rest. Only when JS confirms it is running does
+   html.anim arm the reveal, and a watchdog disarms it if anything stalls. */
+.sec{position:relative;z-index:1;padding:clamp(86px,13vh,160px) 0}
+.sec--line{border-top:1px solid var(--border-2)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.84fr);
+  gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:clamp(44px,7vw,82px)}
+@media (max-width:880px){.sec-head{grid-template-columns:1fr;gap:20px;align-items:start}}
+.eyebrow{display:flex;align-items:center;gap:11px;color:var(--accent);margin-bottom:20px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);opacity:.7}
+.sec-title{font-size:clamp(2.3rem,7vw,5rem);font-stretch:114%;letter-spacing:-.045em}
+.sec-title em{font-style:normal;color:transparent;-webkit-text-stroke:1.2px rgba(245,245,247,.38)}
+.sec-sub{color:var(--muted);max-width:50ch;font-size:clamp(.95rem,1.4vw,1.08rem)}
+
+html.anim .rv{opacity:0;transform:translateY(30px)}
+html.anim .rv.in{opacity:1;transform:none;
+  transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--rd,0s)}
+@media (prefers-reduced-motion:reduce){html.anim .rv{opacity:1;transform:none}}
+</style>
+
+<!-- ═════════ ABOUT ═════════ -->
+<section class="sec sec--line about" id="about" data-section="about">
+  <span class="rail mono" aria-hidden="true">02 — Profile</span>
+  <div class="wrap">
+
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow mono">About</p>
+        <h2 class="sec-title rv">Beyond <em>The Code.</em></h2>
+      </div>
+      <p class="sec-sub rv" style="--rd:.08s">
+        I'm Nikhil, a MERN stack developer who cares as much about how something feels
+        to use as whether it ships. Below is how I think about the work.
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <aside class="about-side">
+        <figure class="portrait rv">
+          <div class="portrait-img" role="img" aria-label="Portrait placeholder — replace with a photograph of Nikhil">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="11"/><path d="M8 62c0-13.3 10.7-24 24-24s24 10.7 24 24"/></svg>
+            <span class="mono">Portrait placeholder</span>
+          </div>
+          <figcaption class="mono">Drop a 4:5 photograph here</figcaption>
+        </figure>
+
+        <dl class="facts rv" style="--rd:.1s">
+          <div><dt class="mono">Role</dt><dd>MERN Stack Developer</dd></div>
+          <div><dt class="mono">Core stack</dt><dd>MERN + Next.js + TypeScript</dd></div>
+          <div><dt class="mono">Databases</dt><dd>PostgreSQL · MongoDB</dd></div>
+          <div><dt class="mono">Experience</dt><dd data-tenure="since">1 yr 5 mos (since Jul 2025)</dd></div>
+          <div><dt class="mono">Timezone</dt><dd><span class="ph">[your timezone]</span></dd></div>
+        </dl>
+      </aside>
+
+      <div class="about-body">
+        <p class="lede rv">
+          I'm a MERN Stack Developer passionate about building modern, scalable, and
+          meaningful digital experiences. I enjoy turning complex problems into elegant
+          solutions through thoughtful design and careful engineering.
+        </p>
+
+        <div class="creeds">
+          <article class="creed rv">
+            <span class="creed-n mono">01</span>
+            <h3>Philosophy</h3>
+            <p>Software is read far more often than it is written. I optimise for the
+            developer who opens the file in six months — small modules, honest names,
+            boundaries that hold. Clever is a cost; clear is an asset.</p>
+          </article>
+          <article class="creed rv" style="--rd:.08s">
+            <span class="creed-n mono">02</span>
+            <h3>What drives me</h3>
+            <p>The gap between a product that works and a product that feels good. That
+            gap is almost always made of details nobody asked for: the empty state, the
+            focus ring, the 120ms that a transition should have taken.</p>
+          </article>
+          <article class="creed rv" style="--rd:.16s">
+            <span class="creed-n mono">03</span>
+            <h3>How I solve problems</h3>
+            <p>Reproduce before theorising. Narrow the surface until the bug has nowhere
+            to hide, then fix the cause rather than the symptom. Write the test that
+            would have caught it. Ship small, measure, repeat.</p>
+          </article>
+        </div>
+
+        <div class="exploring rv">
+          <div class="exploring-head">
+            <p class="eyebrow mono" style="margin-bottom:0">Currently Exploring</p>
+            <span class="mono exploring-live"><i></i>In progress</span>
+          </div>
+          <ul class="explore-list">
+            <li><span class="mono">01</span><b>React Server Components</b><em>Rendering boundaries and data flow in the App Router.</em></li>
+            <li><span class="mono">02</span><b>WebGL &amp; shaders</b><em>Motion that runs on the GPU instead of the main thread.</em></li>
+            <li><span class="mono">03</span><b>Database design depth</b><em>Indexing strategy, query plans, honest schema modelling.</em></li>
+            <li><span class="mono">04</span><b>System architecture</b><em>Caching layers, queues, and where state should actually live.</em></li>
+          </ul>
+          <p class="note mono">Editable list — swap these for whatever you're learning this month.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about-grid{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(30px,5vw,78px)}
+@media (max-width:980px){.about-grid{grid-template-columns:1fr;gap:44px}}
+.about-side{display:flex;flex-direction:column;gap:26px;align-self:start;position:sticky;top:104px}
+@media (max-width:980px){.about-side{position:static}}
+
+.portrait{margin:0;display:flex;flex-direction:column;gap:11px}
+.portrait-img{position:relative;aspect-ratio:4/5;display:grid;place-content:center;gap:14px;
+  justify-items:center;border-radius:18px;border:1px dashed rgba(255,255,255,.17);
+  background:linear-gradient(165deg,rgba(21,24,33,.95),rgba(16,18,24,.5));color:var(--muted);
+  overflow:hidden}
+.portrait-img::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 18%,rgba(120,101,255,.16),transparent 60%)}
+.portrait-img svg{width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:3;
+  stroke-linecap:round;opacity:.45}
+.portrait-img span{position:relative;z-index:1;font-size:.6rem}
+.portrait figcaption{color:var(--muted);opacity:.65;font-size:.58rem}
+
+.facts{display:flex;flex-direction:column;gap:0;margin:0;
+  border-top:1px solid var(--border-2)}
+.facts>div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  padding:13px 0;border-bottom:1px solid var(--border-2)}
+.facts dt{color:var(--muted);flex:0 0 auto}
+.facts dd{margin:0;font-size:.86rem;font-weight:500;text-align:right}
+
+.lede{font-family:var(--display);font-weight:600;font-stretch:104%;letter-spacing:-.02em;
+  font-size:clamp(1.22rem,2.5vw,1.82rem);line-height:1.3;margin-bottom:clamp(38px,5vw,58px);
+  max-width:40ch}
+.creeds{display:flex;flex-direction:column;gap:1px;background:var(--border-2);
+  border-radius:16px;overflow:hidden;margin-bottom:clamp(38px,5vw,58px)}
+.creed{position:relative;padding:clamp(22px,3vw,32px);background:var(--bg);
+  display:grid;grid-template-columns:auto 1fr;gap:4px clamp(18px,3vw,30px);
+  transition:background-color .4s ease}
+.creed:hover{background:var(--bg-2)}
+.creed-n{grid-row:span 2;color:var(--accent);opacity:.8;padding-top:5px}
+.creed h3{font-size:1.02rem;font-weight:700;font-stretch:104%;letter-spacing:-.015em;margin-bottom:9px}
+.creed p{color:var(--muted);max-width:58ch;font-size:.94rem}
+
+.exploring{padding:clamp(22px,3vw,32px);border:1px solid var(--border);border-radius:18px;
+  background:linear-gradient(150deg,rgba(21,24,33,.8),rgba(8,9,13,.3))}
+.exploring-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  justify-content:space-between;margin-bottom:20px}
+.exploring-live{display:inline-flex;align-items:center;gap:7px;color:var(--muted)}
+.exploring-live i{width:5px;height:5px;border-radius:50%;background:var(--accent);
+  animation:pulse 2.4s var(--ease) infinite}
+.explore-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.explore-list li{display:grid;grid-template-columns:auto auto 1fr;gap:6px 16px;align-items:baseline;
+  padding:12px 0;border-top:1px solid var(--border-2)}
+.explore-list li:first-child{border-top:0;padding-top:0}
+.explore-list span{color:var(--accent);opacity:.7}
+.explore-list b{font-weight:600;font-size:.95rem;white-space:nowrap}
+.explore-list em{font-style:normal;color:var(--muted);font-size:.9rem}
+@media (max-width:620px){
+  .explore-list li{grid-template-columns:auto 1fr}
+  .explore-list em{grid-column:2}
+  .explore-list b{white-space:normal}
+}
+.note{color:var(--muted);opacity:.6;margin-top:18px;font-size:.58rem}
+</style>
+
+<!-- ═════════ EXPERTISE ═════════ -->
+<section class="sec sec--line skills" id="expertise" data-section="expertise">
+  <span class="rail mono" aria-hidden="true">03 — Stack</span>
+  <div class="wrap">
+
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow mono">Technical Expertise</p>
+        <h2 class="sec-title rv">The <em>Toolkit.</em></h2>
+      </div>
+      <p class="sec-sub rv" style="--rd:.08s">
+        Filter by layer, then hover or focus any technology to read what it does in
+        this stack. An editable starting list — prune it to what you actually use.
+      </p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skills-side">
+        <div class="cats" role="tablist" aria-label="Skill categories">
+          <button role="tab" class="cat is-on" data-cat="all" aria-selected="true">
+            <span class="cat-name">All layers</span><span class="cat-n mono">22</span>
+          </button>
+          <button role="tab" class="cat" data-cat="frontend" aria-selected="false">
+            <span class="cat-name">Frontend</span><span class="cat-n mono">07</span>
+          </button>
+          <button role="tab" class="cat" data-cat="backend" aria-selected="false">
+            <span class="cat-name">Backend</span><span class="cat-n mono">05</span>
+          </button>
+          <button role="tab" class="cat" data-cat="database" aria-selected="false">
+            <span class="cat-name">Database</span><span class="cat-n mono">04</span>
+          </button>
+          <button role="tab" class="cat" data-cat="tools" aria-selected="false">
+            <span class="cat-name">Tools &amp; workflow</span><span class="cat-n mono">06</span>
+          </button>
+        </div>
+
+        <div class="readout" id="readout" aria-live="polite">
+          <p class="mono readout-cat" id="roCat">Hover a technology</p>
+          <h3 class="readout-name" id="roName">22 technologies</h3>
+          <p class="readout-desc" id="roDesc">Across the front end, the server, the data
+            layer, and the tooling that holds it together.</p>
+        </div>
+      </div>
+
+      <div class="cloud" id="cloud">
+        <button class="skill" data-cat="frontend" data-desc="The document itself — semantic structure, landmarks and accessible markup before any styling goes on top.">HTML5</button>
+        <button class="skill" data-cat="frontend" data-desc="Layout and visual language: grid, flexbox, custom properties, container queries, and motion that respects reduced-motion.">CSS3</button>
+        <button class="skill skill--big" data-cat="frontend" data-desc="The language everything else sits on. Modules, async flow, the DOM, and the event loop that explains why things happen when they do.">JavaScript</button>
+        <button class="skill skill--big" data-cat="frontend" data-desc="Types as design. Catching shape errors at the boundary — API responses, props, form state — long before a user finds them.">TypeScript</button>
+        <button class="skill skill--big" data-cat="frontend" data-desc="Component architecture, state colocation and composition. The library most of the interface work happens in.">React.js</button>
+        <button class="skill skill--big" data-cat="frontend" data-desc="App Router, server components, route handlers and rendering strategy — choosing static, dynamic or streaming per route.">Next.js</button>
+        <button class="skill" data-cat="frontend" data-desc="Utility-first styling with a design-token config, so spacing and colour stay consistent across every component.">Tailwind CSS</button>
+
+        <button class="skill skill--big" data-cat="backend" data-desc="JavaScript on the server: file and network I/O, streams, background jobs, and the runtime the API lives in.">Node.js</button>
+        <button class="skill skill--big" data-cat="backend" data-desc="Routing, middleware chains, error handling and request validation — the shape of the HTTP layer.">Express.js</button>
+        <button class="skill" data-cat="backend" data-desc="Resource modelling, predictable status codes, pagination, and versioning that doesn't break existing clients.">REST APIs</button>
+        <button class="skill" data-cat="backend" data-desc="Sessions and JWTs, password hashing, refresh-token rotation, and route protection on both client and server.">Authentication</button>
+        <button class="skill" data-cat="backend" data-desc="Everything behind the response: business logic, service boundaries, environment config and server-side rendering.">Server-side development</button>
+
+        <button class="skill skill--big" data-cat="database" data-desc="Relational modelling with real constraints — foreign keys, transactions, joins, and indexes chosen from query plans.">PostgreSQL</button>
+        <button class="skill skill--big" data-cat="database" data-desc="Document storage for flexible shapes: aggregation pipelines, embedded versus referenced documents, and compound indexes.">MongoDB</button>
+        <button class="skill" data-cat="database" data-desc="Deciding what a table or collection is for. Normalising until it hurts, denormalising until it reads fast.">Database Design</button>
+        <button class="skill" data-cat="database" data-desc="Translating a domain into entities and relationships, so the schema explains the product rather than fighting it.">Data Modeling</button>
+
+        <button class="skill" data-cat="tools" data-desc="Branching, rebasing, bisecting, and commits written so the history is readable a year later.">Git</button>
+        <button class="skill" data-cat="tools" data-desc="Pull requests, reviews, issues and Actions — where the work is collaborated on and automated.">GitHub</button>
+        <button class="skill" data-cat="tools" data-desc="The editor, configured: debugger over console.log, task runners, and extensions that enforce the lint rules.">VS Code</button>
+        <button class="skill" data-cat="tools" data-desc="Reading design files properly — spacing, type scale, tokens — so the build matches the intent.">Figma</button>
+        <button class="skill" data-cat="tools" data-desc="Exercising an API before the UI exists: collections, environments and saved requests as living documentation.">Postman</button>
+        <button class="skill" data-cat="tools" data-desc="Shipping it: preview deployments, environment variables, build caching and rollbacks.">Deployment Platforms</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.skills-grid{display:grid;grid-template-columns:minmax(0,.58fr) minmax(0,1fr);gap:clamp(28px,4.5vw,64px)}
+@media (max-width:980px){.skills-grid{grid-template-columns:1fr;gap:34px}}
+
+.cats{display:flex;flex-direction:column;border-top:1px solid var(--border-2);margin-bottom:26px}
+.cat{display:flex;align-items:baseline;justify-content:space-between;gap:14px;width:100%;
+  padding:15px 2px;border-bottom:1px solid var(--border-2);text-align:left;color:var(--muted);
+  transition:color .3s ease,padding-left .35s var(--ease)}
+.cat-name{font-family:var(--display);font-weight:700;font-stretch:106%;letter-spacing:-.02em;
+  font-size:clamp(1.05rem,2.1vw,1.42rem)}
+.cat-n{opacity:.7;font-variant-numeric:tabular-nums}
+.cat:hover{color:var(--text);padding-left:10px}
+.cat.is-on{color:var(--text);padding-left:14px;position:relative}
+.cat.is-on::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;
+  border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.cat.is-on .cat-n{color:var(--accent);opacity:1}
+
+.readout{padding:clamp(20px,3vw,26px);border:1px solid var(--border);border-radius:16px;
+  background:linear-gradient(150deg,rgba(21,24,33,.85),rgba(8,9,13,.35));min-height:188px;
+  position:sticky;top:104px}
+@media (max-width:980px){.readout{position:static;min-height:0}}
+.readout-cat{color:var(--accent);margin-bottom:11px}
+.readout-name{font-size:clamp(1.3rem,2.6vw,1.75rem);font-stretch:108%;letter-spacing:-.03em;
+  margin-bottom:11px}
+.readout-desc{color:var(--muted);font-size:.93rem;max-width:44ch}
+
+.cloud{display:flex;flex-wrap:wrap;gap:9px;align-content:flex-start}
+.skill{position:relative;padding:11px 18px;border-radius:99px;border:1px solid var(--border);
+  background:var(--card);font-size:.88rem;font-weight:450;color:var(--text);
+  transition:transform .35s var(--ease),border-color .3s ease,background-color .3s ease,
+             color .3s ease,opacity .35s ease,filter .35s ease}
+.skill--big{font-family:var(--display);font-weight:700;font-stretch:104%;letter-spacing:-.015em;
+  font-size:1.02rem;padding:13px 22px}
+.skill::after{content:"";position:absolute;inset:-1px;border-radius:99px;pointer-events:none;
+  background:radial-gradient(circle at 50% 120%,rgba(184,255,69,.3),transparent 70%);
+  opacity:0;transition:opacity .3s ease}
+.skill:hover,.skill:focus-visible,.skill.is-live{border-color:var(--accent);color:var(--accent);
+  transform:translateY(-3px)}
+.skill:hover::after,.skill:focus-visible::after{opacity:1}
+.cloud.is-filtered .skill{opacity:.22;filter:saturate(.3)}
+.cloud.is-filtered .skill.match{opacity:1;filter:none}
+@media (max-width:620px){.skill{padding:9px 14px;font-size:.82rem}.skill--big{font-size:.92rem;padding:10px 17px}}
+</style>
+
+<!-- ═════════ PROJECTS ═════════ -->
+<section class="sec sec--line work" id="work" data-section="work">
+  <span class="rail mono" aria-hidden="true">04 — Work</span>
+  <div class="wrap">
+
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow mono">Selected Works</p>
+        <h2 class="sec-title rv">Turning Ideas Into <em>Digital Reality.</em></h2>
+      </div>
+      <p class="sec-sub rv" style="--rd:.08s">
+        Five placeholder builds, each with a full case study attached. Replace the copy,
+        previews and links in the projects data and the cards update themselves.
+      </p>
+    </div>
+
+    <div class="filters rv" role="group" aria-label="Filter projects by category">
+      <button class="fil is-on" data-fil="all">All work <span class="mono">05</span></button>
+      <button class="fil" data-fil="fullstack">Full Stack</button>
+      <button class="fil" data-fil="saas">SaaS Platforms</button>
+      <button class="fil" data-fil="webapp">Web Applications</button>
+      <button class="fil" data-fil="creative">Creative Experiments</button>
+      <button class="fil" data-fil="ui">UI Engineering</button>
+    </div>
+
+    <div class="cards" id="cards">
+
+      <article class="card card--wide rv" data-fil="fullstack" data-slug="atlas">
+        <div class="card-art art--a" aria-hidden="true">
+          <div class="art-chrome"><i></i><i></i><i></i><span class="mono">atlas-commerce</span></div>
+          <div class="art-body art-shop">
+            <div class="art-row"><span></span><span></span><span></span></div>
+            <div class="art-tiles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="art-bar"><b></b></div>
+          </div>
+          <span class="art-tag mono">Placeholder preview</span>
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <p class="mono card-cat">Full Stack Application<span>/</span>01</p>
+            <h3 class="card-title">Atlas Commerce</h3>
+          </div>
+          <p class="card-desc">A storefront and an admin console sharing one typed API —
+            catalogue, cart, checkout, orders and inventory, with role-based access on
+            every route.</p>
+          <ul class="tags">
+            <li>Next.js</li><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Tailwind</li>
+          </ul>
+          <div class="card-acts">
+            <a class="lnk" href="#" data-link="" data-kind="demo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+              Live Demo</a>
+            <a class="lnk" href="#" data-link="" data-kind="repo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3-.3 6-1.5 6-6.5a5 5 0 0 0-1.4-3.5 4.7 4.7 0 0 0-.1-3.5s-1.4-.4-4.5 1.7a12 12 0 0 0-6 0C5.9 1.6 4.5 2 4.5 2a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3 9c0 5 3 6.2 6 6.5a3.4 3.4 0 0 0-1 2.6V22"/></svg>
+              GitHub</a>
+            <button class="lnk lnk--case" data-case="atlas">
+              View Case Study
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rv" data-fil="saas" data-slug="pulse" style="--rd:.06s">
+        <div class="card-art art--b" aria-hidden="true">
+          <div class="art-chrome"><i></i><i></i><i></i><span class="mono">pulse-analytics</span></div>
+          <div class="art-body art-dash">
+            <div class="art-kpis"><i></i><i></i><i></i></div>
+            <svg class="art-chart" viewBox="0 0 120 46" preserveAspectRatio="none">
+              <path d="M0 40 L15 30 L30 34 L45 20 L60 25 L75 12 L90 17 L105 6 L120 10" />
+              <path class="art-fill" d="M0 40 L15 30 L30 34 L45 20 L60 25 L75 12 L90 17 L105 6 L120 10 L120 46 L0 46 Z"/>
+            </svg>
+          </div>
+          <span class="art-tag mono">Placeholder preview</span>
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <p class="mono card-cat">SaaS Platform<span>/</span>02</p>
+            <h3 class="card-title">Pulse Analytics</h3>
+          </div>
+          <p class="card-desc">Multi-tenant product analytics — event ingestion, aggregation
+            windows, and dashboards that stay readable at a thousand rows.</p>
+          <ul class="tags"><li>React</li><li>Express</li><li>MongoDB</li><li>REST APIs</li></ul>
+          <div class="card-acts">
+            <a class="lnk" href="#" data-link="" data-kind="demo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+              Live Demo</a>
+            <a class="lnk" href="#" data-link="" data-kind="repo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3-.3 6-1.5 6-6.5a5 5 0 0 0-1.4-3.5 4.7 4.7 0 0 0-.1-3.5s-1.4-.4-4.5 1.7a12 12 0 0 0-6 0C5.9 1.6 4.5 2 4.5 2a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3 9c0 5 3 6.2 6 6.5a3.4 3.4 0 0 0-1 2.6V22"/></svg>
+              GitHub</a>
+            <button class="lnk lnk--case" data-case="pulse">View Case Study
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rv" data-fil="webapp" data-slug="threadline" style="--rd:.12s">
+        <div class="card-art art--c" aria-hidden="true">
+          <div class="art-chrome"><i></i><i></i><i></i><span class="mono">threadline</span></div>
+          <div class="art-body art-chat">
+            <div class="bub bub--in"></div><div class="bub bub--out"></div>
+            <div class="bub bub--in bub--sm"></div><div class="bub bub--out bub--lg"></div>
+            <div class="art-type"><i></i><i></i><i></i></div>
+          </div>
+          <span class="art-tag mono">Placeholder preview</span>
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <p class="mono card-cat">Web Application<span>/</span>03</p>
+            <h3 class="card-title">Threadline</h3>
+          </div>
+          <p class="card-desc">Realtime team threads with presence, typing indicators,
+            optimistic sends and a message history that survives a reconnect.</p>
+          <ul class="tags"><li>React</li><li>Node.js</li><li>WebSockets</li><li>MongoDB</li></ul>
+          <div class="card-acts">
+            <a class="lnk" href="#" data-link="" data-kind="demo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+              Live Demo</a>
+            <a class="lnk" href="#" data-link="" data-kind="repo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3-.3 6-1.5 6-6.5a5 5 0 0 0-1.4-3.5 4.7 4.7 0 0 0-.1-3.5s-1.4-.4-4.5 1.7a12 12 0 0 0-6 0C5.9 1.6 4.5 2 4.5 2a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3 9c0 5 3 6.2 6 6.5a3.4 3.4 0 0 0-1 2.6V22"/></svg>
+              GitHub</a>
+            <button class="lnk lnk--case" data-case="threadline">View Case Study
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card--wide rv" data-fil="creative" data-slug="prism" style="--rd:.06s">
+        <div class="card-art art--d" aria-hidden="true">
+          <div class="art-chrome"><i></i><i></i><i></i><span class="mono">prism-lab</span></div>
+          <div class="art-body art-prism">
+            <div class="prismo"></div>
+            <div class="art-beams"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <span class="art-tag mono">Placeholder preview</span>
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <p class="mono card-cat">Creative Experiment<span>/</span>04</p>
+            <h3 class="card-title">Prism Lab</h3>
+          </div>
+          <p class="card-desc">A browser playground for generative motion — shader
+            sketches, parameter sliders and a frame budget shown on screen while you
+            push it.</p>
+          <ul class="tags"><li>Three.js</li><li>GLSL</li><li>TypeScript</li><li>Canvas</li></ul>
+          <div class="card-acts">
+            <a class="lnk" href="#" data-link="" data-kind="demo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+              Live Demo</a>
+            <a class="lnk" href="#" data-link="" data-kind="repo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3-.3 6-1.5 6-6.5a5 5 0 0 0-1.4-3.5 4.7 4.7 0 0 0-.1-3.5s-1.4-.4-4.5 1.7a12 12 0 0 0-6 0C5.9 1.6 4.5 2 4.5 2a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3 9c0 5 3 6.2 6 6.5a3.4 3.4 0 0 0-1 2.6V22"/></svg>
+              GitHub</a>
+            <button class="lnk lnk--case" data-case="prism">View Case Study
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rv" data-fil="ui" data-slug="primitive" style="--rd:.12s">
+        <div class="card-art art--e" aria-hidden="true">
+          <div class="art-chrome"><i></i><i></i><i></i><span class="mono">primitive-ui</span></div>
+          <div class="art-body art-kit">
+            <div class="kit-row"><b></b><b></b></div>
+            <div class="kit-row"><b class="kit-wide"></b></div>
+            <div class="kit-row"><b></b><b></b><b></b></div>
+            <div class="kit-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <span class="art-tag mono">Placeholder preview</span>
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <p class="mono card-cat">UI Engineering<span>/</span>05</p>
+            <h3 class="card-title">Primitive UI</h3>
+          </div>
+          <p class="card-desc">An accessible component library built on design tokens —
+            keyboard behaviour, focus management and reduced-motion handled once, in
+            the primitives.</p>
+          <ul class="tags"><li>React</li><li>TypeScript</li><li>Tailwind</li><li>a11y</li></ul>
+          <div class="card-acts">
+            <a class="lnk" href="#" data-link="" data-kind="demo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+              Live Demo</a>
+            <a class="lnk" href="#" data-link="" data-kind="repo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3-.3 6-1.5 6-6.5a5 5 0 0 0-1.4-3.5 4.7 4.7 0 0 0-.1-3.5s-1.4-.4-4.5 1.7a12 12 0 0 0-6 0C5.9 1.6 4.5 2 4.5 2a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3 9c0 5 3 6.2 6 6.5a3.4 3.4 0 0 0-1 2.6V22"/></svg>
+              GitHub</a>
+            <button class="lnk lnk--case" data-case="primitive">View Case Study
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <p class="empty mono" id="empty" hidden>No projects in that category yet.</p>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(26px,4vw,42px)}
+.fil{display:inline-flex;align-items:center;gap:8px;padding:9px 17px;border-radius:99px;
+  border:1px solid var(--border);color:var(--muted);font-size:.83rem;
+  transition:color .3s ease,border-color .3s ease,background-color .3s ease}
+.fil span{opacity:.7;font-size:.6rem}
+.fil:hover{color:var(--text);border-color:rgba(255,255,255,.26)}
+.fil.is-on{background:var(--accent);border-color:var(--accent);color:#0A0C07;font-weight:600}
+.fil.is-on span{opacity:.75}
+
+.cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+.card{grid-column:span 6;display:flex;flex-direction:column;overflow:hidden;
+  border:1px solid var(--border);border-radius:20px;background:var(--card);
+  transition:border-color .4s ease,transform .5s var(--ease),opacity .4s ease}
+.card--wide{grid-column:span 12}
+.card:hover{border-color:rgba(184,255,69,.4);transform:translateY(-5px)}
+@media (max-width:860px){.card,.card--wide{grid-column:span 12}}
+.cards.is-filtered .card{display:none}
+.cards.is-filtered .card.match{display:flex}
+
+.card-art{position:relative;overflow:hidden;border-bottom:1px solid var(--border-2);
+  background:var(--bg-2)}
+.card--wide .card-art{aspect-ratio:21/9;max-height:318px}
+.card:not(.card--wide) .card-art{aspect-ratio:16/10;max-height:286px}
+@media (max-width:860px){.card--wide .card-art{aspect-ratio:16/10;max-height:240px}}
+.card-art::before{content:"";position:absolute;inset:0;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:26px 26px}
+.art-chrome,.art-body{position:relative;z-index:1}
+.art-chrome{display:flex;align-items:center;gap:6px;padding:11px 14px;
+  border-bottom:1px solid var(--border-2);background:rgba(8,9,13,.5)}
+.art-chrome i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.17)}
+.art-chrome span{margin-left:8px;color:var(--muted);font-size:.56rem;opacity:.8}
+.art-body{height:calc(100% - 36px);padding:18px 20px;transition:transform .7s var(--ease)}
+.card:hover .art-body{transform:scale(1.045)}
+.art-tag{position:absolute;right:12px;bottom:11px;z-index:2;color:var(--muted);
+  font-size:.54rem;padding:4px 9px;border-radius:99px;border:1px dashed rgba(255,255,255,.18);
+  background:rgba(8,9,13,.6)}
+.art--a{background:radial-gradient(ellipse at 20% 0%,rgba(120,101,255,.3),transparent 62%)}
+.art--b{background:radial-gradient(ellipse at 80% 10%,rgba(184,255,69,.17),transparent 60%)}
+.art--c{background:radial-gradient(ellipse at 50% 100%,rgba(120,101,255,.26),transparent 62%)}
+.art--d{background:radial-gradient(ellipse at 50% 50%,rgba(184,255,69,.14),rgba(120,101,255,.2) 48%,transparent 72%)}
+.art--e{background:radial-gradient(ellipse at 0% 100%,rgba(184,255,69,.15),transparent 58%)}
+
+.art-shop{display:flex;flex-direction:column;gap:11px}
+.art-row{display:flex;gap:8px}
+.art-row span{height:7px;border-radius:4px;background:rgba(255,255,255,.14)}
+.art-row span:nth-child(1){width:64px}.art-row span:nth-child(2){width:38px}
+.art-row span:nth-child(3){width:26px;background:var(--accent);opacity:.75}
+.art-tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;flex:1;min-height:0;
+  max-height:172px;align-self:center;width:100%}
+.art-tiles i{border-radius:7px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+  border:1px solid var(--border-2)}
+.art-tiles i:nth-child(2){background:linear-gradient(160deg,rgba(184,255,69,.3),rgba(184,255,69,.04))}
+.art-bar{height:9px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
+.art-bar b{display:block;height:100%;width:62%;background:var(--accent);opacity:.8}
+
+.art-dash{display:flex;flex-direction:column;gap:12px}
+.art-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.art-kpis i{height:clamp(22px,7cqmin,30px);border-radius:7px;background:rgba(255,255,255,.07);
+  border:1px solid var(--border-2)}
+.art-kpis i:first-child{background:rgba(184,255,69,.14);border-color:rgba(184,255,69,.3)}
+.art-chart{flex:1;min-height:0;max-height:148px;width:100%;overflow:visible;align-self:center}
+.art-chart path{fill:none;stroke:var(--accent);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.art-chart .art-fill{fill:rgba(184,255,69,.13);stroke:none}
+
+.art-chat{display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+.bub{height:13px;border-radius:7px;background:rgba(255,255,255,.1)}
+.bub--in{width:44%}
+.bub--out{width:56%;align-self:flex-end;background:rgba(184,255,69,.26)}
+.bub--sm{width:30%}
+.bub--lg{width:66%;height:20px}
+.art-type{display:flex;gap:4px;padding-top:3px}
+.art-type i{width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.5;
+  animation:typing 1.4s var(--ease) infinite}
+.art-type i:nth-child(2){animation-delay:.18s}.art-type i:nth-child(3){animation-delay:.36s}
+@keyframes typing{30%{transform:translateY(-4px);opacity:1}}
+
+.art-prism{display:grid;place-content:center;position:relative;overflow:hidden}
+.prismo{width:clamp(56px,13vw,96px);aspect-ratio:1;border:1px solid rgba(184,255,69,.5);
+  transform:rotate(45deg);border-radius:12px;
+  background:conic-gradient(from 45deg,rgba(184,255,69,.26),rgba(120,101,255,.3),rgba(184,255,69,.26));
+  animation:spin 18s linear infinite}
+.art-beams{position:absolute;inset:0;pointer-events:none}
+.art-beams i{position:absolute;left:50%;top:50%;width:46%;height:1px;transform-origin:left center;
+  background:linear-gradient(90deg,rgba(184,255,69,.5),transparent)}
+.art-beams i:nth-child(1){transform:rotate(12deg)}
+.art-beams i:nth-child(2){transform:rotate(-14deg)}
+.art-beams i:nth-child(3){transform:rotate(166deg)}
+.art-beams i:nth-child(4){transform:rotate(-168deg)}
+
+.art-kit{display:flex;flex-direction:column;gap:9px}
+.kit-row{display:flex;gap:7px}
+.kit-row b{height:17px;flex:1;border-radius:99px;border:1px solid var(--border-2);
+  background:rgba(255,255,255,.07)}
+.kit-row b.kit-wide{background:rgba(184,255,69,.2);border-color:rgba(184,255,69,.38)}
+.kit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;flex:1;min-height:0;max-height:120px}
+.kit-grid i{border-radius:6px;background:rgba(255,255,255,.05);border:1px solid var(--border-2)}
+
+.card-body{display:flex;flex-direction:column;gap:14px;padding:clamp(20px,2.6vw,30px);flex:1}
+.card-top{display:flex;flex-direction:column;gap:9px}
+.card-cat{color:var(--accent);display:flex;gap:8px}
+.card-cat span{opacity:.4}
+.card-title{font-size:clamp(1.42rem,3.2vw,2.3rem);font-stretch:112%;letter-spacing:-.04em;
+  transition:transform .45s var(--ease)}
+.card:hover .card-title{transform:translateX(5px)}
+.card-desc{color:var(--muted);max-width:58ch;font-size:.95rem}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.tags li{padding:4px 10px;border-radius:6px;border:1px solid var(--border-2);
+  background:rgba(255,255,255,.035);font-family:var(--mono);font-size:.58rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card-acts{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:auto;
+  padding-top:16px;border-top:1px solid var(--border-2)}
+.lnk{display:inline-flex;align-items:center;gap:7px;font-size:.84rem;color:var(--muted);
+  transition:color .3s ease,gap .3s var(--ease)}
+.lnk svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.lnk:hover{color:var(--accent);gap:10px}
+.lnk--case{margin-left:auto;color:var(--text);font-weight:500}
+@media (max-width:520px){.lnk--case{margin-left:0}}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+</style>
+
+<!-- ═════════ PROCESS ═════════ -->
+<section class="sec sec--line proc" id="process" data-section="process">
+  <span class="rail mono" aria-hidden="true">05 — Method</span>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow mono">Development Process</p>
+        <h2 class="sec-title rv">How I <em>Build.</em></h2>
+      </div>
+      <p class="sec-sub rv" style="--rd:.08s">
+        Five phases, in order, every time. The boring consistency is what makes the
+        interesting parts possible.
+      </p>
+    </div>
+
+    <ol class="steps" id="steps">
+      <span class="steps-spine" aria-hidden="true"><i id="spine"></i></span>
+      <li class="step rv">
+        <span class="step-n mono">01</span>
+        <span class="step-dot" aria-hidden="true"></span>
+        <div class="step-body">
+          <h3>Discover</h3>
+          <p>Understand the problem before proposing a shape for it. Who is this for,
+            what breaks today, what does success actually look like. Requirements written
+            down, assumptions flagged as assumptions.</p>
+          <ul class="step-tags"><li>Scoping</li><li>Requirements</li><li>Constraints</li></ul>
+        </div>
+      </li>
+      <li class="step rv" style="--rd:.06s">
+        <span class="step-n mono">02</span>
+        <span class="step-dot" aria-hidden="true"></span>
+        <div class="step-body">
+          <h3>Design</h3>
+          <p>Plan the experience before the implementation. Flows, states, edge cases,
+            the empty screen and the error screen. Data model sketched alongside the
+            interface, because they constrain each other.</p>
+          <ul class="step-tags"><li>User flows</li><li>Interface</li><li>Schema</li></ul>
+        </div>
+      </li>
+      <li class="step rv" style="--rd:.12s">
+        <span class="step-n mono">03</span>
+        <span class="step-dot" aria-hidden="true"></span>
+        <div class="step-body">
+          <h3>Develop</h3>
+          <p>Build in vertical slices that each work end to end. Typed boundaries,
+            small components, tests where the logic is non-obvious. Commits that read
+            as a record of decisions rather than a pile of saves.</p>
+          <ul class="step-tags"><li>TypeScript</li><li>API design</li><li>Testing</li></ul>
+        </div>
+      </li>
+      <li class="step rv" style="--rd:.18s">
+        <span class="step-n mono">04</span>
+        <span class="step-dot" aria-hidden="true"></span>
+        <div class="step-body">
+          <h3>Optimize</h3>
+          <p>Measure, then fix the thing the measurement pointed at. Bundle size, query
+            plans, render counts, layout shift. Accessibility pass with a keyboard and a
+            screen reader, not just a linter.</p>
+          <ul class="step-tags"><li>Performance</li><li>Accessibility</li><li>Reliability</li></ul>
+        </div>
+      </li>
+      <li class="step rv" style="--rd:.24s">
+        <span class="step-n mono">05</span>
+        <span class="step-dot" aria-hidden="true"></span>
+        <div class="step-body">
+          <h3>Deploy</h3>
+          <p>Ship behind previews, with environment config kept out of the repo. Logging
+            and error reporting on from day one, so the first production bug is a report
+            rather than a surprise.</p>
+          <ul class="step-tags"><li>CI/CD</li><li>Monitoring</li><li>Maintenance</li></ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.steps{position:relative;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps-spine{position:absolute;left:calc(var(--sx,56px) / 2);top:12px;bottom:12px;width:1px;
+  background:var(--border);overflow:hidden}
+.steps-spine i{position:absolute;inset:0;background:linear-gradient(var(--accent),var(--accent-2));
+  transform:scaleY(0);transform-origin:top;box-shadow:0 0 10px rgba(184,255,69,.5)}
+.step{position:relative;display:grid;grid-template-columns:var(--sx,56px) minmax(0,1fr);
+  gap:clamp(14px,3vw,38px);padding:clamp(22px,3.4vw,38px) 0;
+  border-bottom:1px solid var(--border-2)}
+.step:last-child{border-bottom:0}
+.step-n{color:var(--muted);padding-top:6px;transition:color .4s ease}
+.step.is-live .step-n{color:var(--accent)}
+.step-dot{position:absolute;left:calc(var(--sx,56px) / 2);top:clamp(26px,3.6vw,44px);
+  width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--bg);
+  border:1px solid var(--border);transition:background-color .4s ease,border-color .4s ease,
+  box-shadow .4s ease,transform .4s var(--ease)}
+.step.is-live .step-dot{background:var(--accent);border-color:var(--accent);
+  box-shadow:0 0 0 4px rgba(184,255,69,.15);transform:scale(1.25)}
+.step-body h3{font-size:clamp(1.6rem,4.4vw,3.1rem);font-stretch:114%;letter-spacing:-.045em;
+  margin-bottom:12px;transition:color .4s ease,transform .5s var(--ease)}
+.step h3{color:rgba(245,245,247,.42)}
+.step.is-live h3{color:var(--text);transform:translateX(4px)}
+.step-body p{color:var(--muted);max-width:60ch;margin-bottom:16px;font-size:.96rem}
+.step-tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.step-tags li{padding:4px 11px;border-radius:99px;border:1px solid var(--border-2);
+  font-family:var(--mono);font-size:.56rem;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--muted)}
+@media (max-width:620px){.steps{--sx:34px}}
+
+/* ═════════ EXPERIENCE ═════════ */
+.jrn{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+.jrn-item{grid-column:span 6;position:relative;display:flex;flex-direction:column;gap:12px;
+  padding:clamp(20px,2.6vw,30px);border:1px solid var(--border);border-radius:18px;
+  background:linear-gradient(155deg,rgba(21,24,33,.9),rgba(16,18,24,.4));
+  transition:border-color .4s ease,transform .5s var(--ease)}
+.jrn-item:hover{border-color:rgba(120,101,255,.45);transform:translateY(-4px)}
+.jrn-item--wide{grid-column:span 12}
+@media (max-width:860px){.jrn-item,.jrn-item--wide{grid-column:span 12}}
+.jrn-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.jrn-kind{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:99px;
+  border:1px solid var(--border-2);color:var(--accent);background:rgba(184,255,69,.06)}
+.jrn-kind--edu{color:var(--accent-2);background:rgba(120,101,255,.09)}
+.jrn-when{color:var(--muted);font-variant-numeric:tabular-nums}
+.jrn-role{font-size:clamp(1.25rem,2.6vw,1.72rem);font-stretch:108%;letter-spacing:-.03em}
+.jrn-org{color:var(--muted);font-size:.9rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.jrn-item p.jrn-text{color:var(--muted);font-size:.94rem;max-width:58ch}
+.jrn-item .tags{margin-top:2px}
+.fill-note{display:flex;align-items:center;gap:10px;margin-top:clamp(24px,3vw,34px);
+  padding:14px 18px;border:1px dashed rgba(120,101,255,.4);border-radius:14px;
+  background:rgba(120,101,255,.05);color:var(--muted);font-size:.86rem}
+.fill-note svg{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:var(--accent-2);
+  stroke-width:1.8;stroke-linecap:round}
+</style>
+
+<section class="sec sec--line" id="experience" data-section="experience">
+  <span class="rail mono" aria-hidden="true">06 — Journey</span>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow mono">Experience &amp; Journey</p>
+        <h2 class="sec-title rv">The <em>Timeline.</em></h2>
+      </div>
+      <p class="sec-sub rv" style="--rd:.08s">
+        Still scaffolding: every role, school and certificate below is a blank for you to
+        fill — nothing has been invented on your behalf. The one real value is your start
+        date, counted from <code>CAREER_START</code>.
+      </p>
+    </div>
+
+    <div class="jrn">
+      <article class="jrn-item jrn-item--wide rv">
+        <div class="jrn-top">
+          <span class="jrn-kind mono">Experience</span>
+          <span class="jrn-when mono" data-tenure="from">Jul 2025 — Present</span>
+        </div>
+        <h3 class="jrn-role"><span class="ph">[Your most recent role]</span></h3>
+        <p class="jrn-org"><span class="ph">[Company or client]</span><span>·</span><span class="ph">[Location / Remote]</span></p>
+        <p class="jrn-text">Describe what you owned, what you built, and what changed
+          because you were there. Two or three sentences is plenty — specifics beat
+          adjectives.</p>
+        <ul class="tags"><li>Add</li><li>Your</li><li>Stack</li></ul>
+      </article>
+
+      <article class="jrn-item rv" style="--rd:.06s">
+        <div class="jrn-top">
+          <span class="jrn-kind mono">Experience</span>
+          <span class="jrn-when mono"><span class="ph">[start] — [end]</span></span>
+        </div>
+        <h3 class="jrn-role"><span class="ph">[Previous role]</span></h3>
+        <p class="jrn-org"><span class="ph">[Company or client]</span></p>
+        <p class="jrn-text">A second slot for an earlier position, internship or freelance
+          engagement. Delete the card if you don't need it.</p>
+      </article>
+
+      <article class="jrn-item rv" style="--rd:.12s">
+        <div class="jrn-top">
+          <span class="jrn-kind jrn-kind--edu mono">Education</span>
+          <span class="jrn-when mono"><span class="ph">[years]</span></span>
+        </div>
+        <h3 class="jrn-role"><span class="ph">[Degree or programme]</span></h3>
+        <p class="jrn-org"><span class="ph">[Institution]</span></p>
+        <p class="jrn-text">Course, specialisation, anything notable you worked on while
+          studying.</p>
+      </article>
+
+      <article class="jrn-item rv" style="--rd:.06s">
+        <div class="jrn-top">
+          <span class="jrn-kind jrn-kind--edu mono">Certification</span>
+          <span class="jrn-when mono"><span class="ph">[year]</span></span>
+        </div>
+        <h3 class="jrn-role"><span class="ph">[Certificate name]</span></h3>
+        <p class="jrn-org"><span class="ph">[Issuing organisation]</span></p>
+        <p class="jrn-text">Add the credential ID or a verification link if you have one.</p>
+      </article>
+
+      <article class="jrn-item rv" style="--rd:.12s">
+        <div class="jrn-top">
+          <span class="jrn-kind mono">Milestone</span>
+          <span class="jrn-when mono"><span class="ph">[year]</span></span>
+        </div>
+        <h3 class="jrn-role"><span class="ph">[A moment worth marking]</span></h3>
+        <p class="jrn-org"><span class="ph">[Context]</span></p>
+        <p class="jrn-text">First deployment, first paid project, a talk, an open-source
+          contribution that got merged.</p>
+      </article>
+    </div>
+
+    <p class="fill-note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      Every <span class="ph">[bracketed]</span> value lives in one place — the experience
+      data file — so filling this in is a single edit, not a hunt through markup.
+    </p>
+  </div>
+</section>
+
+<!-- ═════════ GITHUB / DEVELOPER ACTIVITY ═════════ -->
+<section class="sec sec--line" id="code" data-section="code">
+  <span class="rail mono" aria-hidden="true">07 — Activity</span>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow mono">Developer Activity</p>
+        <h2 class="sec-title rv">Code. Commit. <em>Create.</em></h2>
+      </div>
+      <p class="sec-sub rv" style="--rd:.08s">
+        Wired for the GitHub REST API but deliberately unpopulated — no invented commit
+        counts, no fake stars. Drop in a username and these panels fill themselves.
+      </p>
+    </div>
+
+    <div class="gh">
+      <div class="gh-panel gh-panel--graph rv">
+        <div class="gh-head">
+          <div>
+            <p class="mono gh-label">Contribution graph</p>
+            <p class="gh-sub">One cell per day, last 12 months</p>
+          </div>
+          <span class="pill-wait mono"><i></i>Awaiting API</span>
+        </div>
+        <div class="heat" id="heat" aria-hidden="true"></div>
+        <p class="sr">Contribution heatmap placeholder. No data is loaded.</p>
+        <div class="gh-legend">
+          <span class="mono">Less</span>
+          <i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i>
+          <span class="mono">More</span>
+          <a class="lnk gh-prof" href="#" data-link="" data-kind="profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3-.3 6-1.5 6-6.5a5 5 0 0 0-1.4-3.5 4.7 4.7 0 0 0-.1-3.5s-1.4-.4-4.5 1.7a12 12 0 0 0-6 0C5.9 1.6 4.5 2 4.5 2a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3 9c0 5 3 6.2 6 6.5a3.4 3.4 0 0 0-1 2.6V22"/></svg>
+            github.com/<span class="ph">[username]</span></a>
+        </div>
+      </div>
+
+      <div class="gh-panel rv" style="--rd:.06s">
+        <div class="gh-head">
+          <div>
+            <p class="mono gh-label">Language mix</p>
+            <p class="gh-sub">Computed from repository metadata</p>
+          </div>
+          <span class="pill-wait mono"><i></i>Awaiting API</span>
+        </div>
+        <div class="langs">
+          <div class="lang"><span>TypeScript</span><span class="lang-track"><b style="width:0"></b></span><span class="mono lang-v">—</span></div>
+          <div class="lang"><span>JavaScript</span><span class="lang-track"><b style="width:0"></b></span><span class="mono lang-v">—</span></div>
+          <div class="lang"><span>CSS</span><span class="lang-track"><b style="width:0"></b></span><span class="mono lang-v">—</span></div>
+          <div class="lang"><span>Other</span><span class="lang-track"><b style="width:0"></b></span><span class="mono lang-v">—</span></div>
+        </div>
+        <p class="note mono">Bars stay empty until real repository data is fetched.</p>
+      </div>
+
+      <div class="gh-panel gh-panel--repos rv" style="--rd:.12s">
+        <div class="gh-head">
+          <div>
+            <p class="mono gh-label">Featured repositories</p>
+            <p class="gh-sub">Pin up to four from your profile</p>
+          </div>
+          <span class="pill-wait mono"><i></i>Awaiting API</span>
+        </div>
+        <ul class="repos">
+          <li>
+            <span class="repo-name mono">[repo-name]</span>
+            <p>Short description pulled from the repository, or written by hand if you'd rather.</p>
+            <span class="repo-meta mono"><em class="dot-ts"></em>TypeScript<span>·</span>Stars —<span>·</span>Forks —</span>
+          </li>
+          <li>
+            <span class="repo-name mono">[repo-name]</span>
+            <p>A second pinned project. Keep these to things you'd happily have someone read.</p>
+            <span class="repo-meta mono"><em class="dot-js"></em>JavaScript<span>·</span>Stars —<span>·</span>Forks —</span>
+          </li>
+          <li>
+            <span class="repo-name mono">[repo-name]</span>
+            <p>Library, CLI, or that one experiment that turned out better than expected.</p>
+            <span class="repo-meta mono"><em class="dot-ts"></em>TypeScript<span>·</span>Stars —<span>·</span>Forks —</span>
+          </li>
+          <li>
+            <span class="repo-name mono">[repo-name]</span>
+            <p>Leave a slot for whatever you're building right now.</p>
+            <span class="repo-meta mono"><em class="dot-css"></em>CSS<span>·</span>Stars —<span>·</span>Forks —</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="gh-panel gh-panel--hi rv" style="--rd:.18s">
+        <p class="mono gh-label">Technology highlights</p>
+        <ul class="hi-list">
+          <li><b>Typed end to end</b><em>Shared types between client and server, so a schema change breaks the build instead of production.</em></li>
+          <li><b>Readable history</b><em>Conventional commits and small pull requests — the diff should be reviewable in one sitting.</em></li>
+          <li><b>Automated checks</b><em>Lint, typecheck and tests in CI before anything reaches a deploy preview.</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.gh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,20px)}
+.gh-panel{grid-column:span 6;display:flex;flex-direction:column;gap:18px;
+  padding:clamp(20px,2.6vw,28px);border:1px solid var(--border);border-radius:18px;
+  background:var(--card)}
+.gh-panel--graph,.gh-panel--repos{grid-column:span 12}
+@media (max-width:860px){.gh-panel{grid-column:span 12}}
+.gh-head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between}
+.gh-label{color:var(--accent)}
+.gh-sub{color:var(--muted);font-size:.82rem;margin-top:5px}
+.pill-wait{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:99px;
+  border:1px dashed rgba(255,255,255,.18);color:var(--muted);font-size:.56rem;white-space:nowrap}
+.pill-wait i{width:5px;height:5px;border-radius:50%;background:var(--accent-2);
+  animation:pulse 2.4s var(--ease) infinite}
+
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;
+  overflow-x:auto;padding-bottom:4px}
+.heat i{width:11px;height:11px;border-radius:2.5px;background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.035)}
+.gh-legend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--muted)}
+.gh-legend i{width:11px;height:11px;border-radius:2.5px;border:1px solid rgba(255,255,255,.05)}
+.lv0{background:rgba(255,255,255,.045)}
+.lv1{background:rgba(184,255,69,.2)}
+.lv2{background:rgba(184,255,69,.42)}
+.lv3{background:rgba(184,255,69,.68)}
+.lv4{background:var(--accent)}
+.gh-prof{margin-left:auto;font-family:var(--mono);font-size:.62rem;letter-spacing:.06em}
+@media (max-width:620px){.gh-prof{margin-left:0;width:100%}}
+
+.langs{display:flex;flex-direction:column;gap:13px}
+.lang{display:grid;grid-template-columns:7.2rem 1fr 2.4rem;gap:12px;align-items:center;font-size:.85rem}
+.lang-track{height:6px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden}
+.lang-track b{display:block;height:100%;background:linear-gradient(90deg,var(--accent-2),var(--accent))}
+.lang-v{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:480px){.lang{grid-template-columns:5.6rem 1fr 2rem;font-size:.8rem}}
+
+.repos{list-style:none;margin:0;padding:0;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--border-2);
+  border-radius:14px;overflow:hidden}
+.repos li{display:flex;flex-direction:column;gap:9px;padding:18px;background:var(--bg);
+  transition:background-color .4s ease}
+.repos li:hover{background:var(--bg-2)}
+.repo-name{color:var(--accent-2);font-size:.72rem;letter-spacing:.06em;text-transform:none}
+.repos p{color:var(--muted);font-size:.86rem;flex:1}
+.repo-meta{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.56rem;flex-wrap:wrap}
+.repo-meta em{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.dot-ts{background:#4F8CC9}.dot-js{background:#E3C04A}.dot-css{background:#9B7BE8}
+.repo-meta span{opacity:.4}
+
+.hi-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.hi-list li{display:flex;flex-direction:column;gap:5px;padding:13px 0;
+  border-top:1px solid var(--border-2)}
+.hi-list li:first-child{border-top:0;padding-top:0}
+.hi-list b{font-weight:600;font-size:.93rem}
+.hi-list em{font-style:normal;color:var(--muted);font-size:.87rem}
+</style>
+
+<!-- ═════════ CONTACT ═════════ -->
+<section class="sec contact" id="contact" data-section="contact">
+  <div class="contact-bg" aria-hidden="true">
+    <div class="cb-ring"></div><div class="cb-ring cb-ring--2"></div><div class="cb-ring cb-ring--3"></div>
+    <div class="cb-sheen"></div>
+  </div>
+  <span class="rail mono" aria-hidden="true">08 — Contact</span>
+
+  <div class="wrap contact-wrap">
+    <div class="contact-left">
+      <p class="eyebrow mono">Contact</p>
+      <h2 class="contact-title rv">Have an Idea?<br>Let's Build Something <em>Extraordinary.</em></h2>
+      <p class="contact-lede rv" style="--rd:.08s">
+        Open to full-time roles, freelance builds and the occasional weird experiment.
+        Tell me what you're making and where it's stuck.
+      </p>
+
+      <ul class="chan rv" style="--rd:.14s">
+        <li>
+          <span class="mono">Email</span>
+          <a class="chan-a" href="mailto:hello@example.com">hello@example.com</a>
+          <button class="copy mono" data-copy="hello@example.com" aria-label="Copy email address">Copy</button>
+        </li>
+        <li>
+          <span class="mono">GitHub</span>
+          <a class="chan-a" href="#" data-link="" data-kind="repo">github.com/<span class="ph">[username]</span></a>
+        </li>
+        <li>
+          <span class="mono">LinkedIn</span>
+          <a class="chan-a" href="#" data-link="" data-kind="linkedin">linkedin.com/in/<span class="ph">[handle]</span></a>
+        </li>
+        <li>
+          <span class="mono">Elsewhere</span>
+          <a class="chan-a" href="#" data-link="" data-kind="x">x.com/<span class="ph">[handle]</span></a>
+        </li>
+      </ul>
+      <p class="note mono">Placeholder addresses — swap them in the site data and every link updates.</p>
+    </div>
+
+    <form class="form rv" id="form" novalidate style="--rd:.1s">
+      <p class="form-head mono">Send a message</p>
+
+      <div class="fld">
+        <input id="f-name" name="name" type="text" placeholder=" " autocomplete="name" required
+               aria-describedby="e-name">
+        <label for="f-name">Name</label>
+        <p class="err" id="e-name" role="alert"></p>
+      </div>
+
+      <div class="fld">
+        <input id="f-email" name="email" type="email" placeholder=" " autocomplete="email" required
+               aria-describedby="e-email">
+        <label for="f-email">Email</label>
+        <p class="err" id="e-email" role="alert"></p>
+      </div>
+
+      <div class="fld">
+        <input id="f-subject" name="subject" type="text" placeholder=" " required
+               aria-describedby="e-subject">
+        <label for="f-subject">Subject</label>
+        <p class="err" id="e-subject" role="alert"></p>
+      </div>
+
+      <div class="fld">
+        <textarea id="f-message" name="message" rows="4" placeholder=" " required
+                  aria-describedby="e-message"></textarea>
+        <label for="f-message">Message</label>
+        <p class="err" id="e-message" role="alert"></p>
+      </div>
+
+      <div class="hp" aria-hidden="true">
+        <label for="f-company">Company</label>
+        <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button class="btn btn--accent btn--full mag" id="send" type="submit" data-cursor="Send">
+        <span class="send-txt">Let's Create Something Amazing.</span>
+        <span class="spin" aria-hidden="true"></span>
+      </button>
+
+      <p class="form-status" id="status" role="status" aria-live="polite"></p>
+      <p class="note mono">Front end only. Point <b>FORM_ENDPOINT</b> at your handler to deliver for real —
+        until then nothing leaves the page and it won't pretend otherwise.</p>
+    </form>
+  </div>
+</section>
+
+<style>
+.contact{position:relative;overflow:hidden;padding-bottom:clamp(76px,10vh,120px)}
+.contact-bg{position:absolute;inset:0;pointer-events:none;z-index:0;
+  mask-image:radial-gradient(ellipse 70% 70% at 70% 45%,#000 10%,transparent 72%)}
+.cb-ring{position:absolute;left:68%;top:42%;width:34vw;aspect-ratio:1;margin:-17vw 0 0 -17vw;
+  border:1px solid rgba(184,255,69,.17);border-radius:50%;animation:ringPulse 9s var(--ease) infinite}
+.cb-ring--2{width:52vw;margin:-26vw 0 0 -26vw;border-color:rgba(120,101,255,.19);animation-delay:1.3s}
+.cb-ring--3{width:70vw;margin:-35vw 0 0 -35vw;border-color:rgba(255,255,255,.055);animation-delay:2.6s}
+@keyframes ringPulse{0%,100%{transform:scale(.94);opacity:.5}50%{transform:scale(1.05);opacity:1}}
+.cb-sheen{position:absolute;inset:0;
+  background:conic-gradient(from 210deg at 70% 42%,transparent,rgba(120,101,255,.14),transparent 45%);
+  animation:spin 44s linear infinite}
+.contact-wrap{position:relative;z-index:1;display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(32px,5vw,70px);align-items:start}
+@media (max-width:980px){.contact-wrap{grid-template-columns:1fr;gap:42px}}
+
+.contact-title{font-size:clamp(2.1rem,6.4vw,4.4rem);font-stretch:112%;letter-spacing:-.045em;
+  line-height:.98;margin-bottom:22px}
+.contact-title em{font-style:normal;color:var(--accent)}
+.contact-lede{color:var(--muted);max-width:44ch;margin-bottom:34px}
+
+.chan{list-style:none;margin:0;padding:0;border-top:1px solid var(--border-2)}
+.chan li{display:flex;align-items:center;gap:14px;padding:14px 0;
+  border-bottom:1px solid var(--border-2)}
+.chan li>span:first-child{color:var(--muted);flex:0 0 5.6rem}
+.chan-a{font-size:.95rem;font-weight:500;position:relative;overflow:hidden;
+  transition:color .3s ease}
+.chan-a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;
+  transition:transform .45s var(--ease)}
+.chan-a:hover{color:var(--accent)}
+.chan-a:hover::after{transform:none}
+.copy{margin-left:auto;padding:5px 11px;border-radius:99px;border:1px solid var(--border);
+  color:var(--muted);font-size:.56rem;transition:color .3s ease,border-color .3s ease}
+.copy:hover{color:var(--accent);border-color:var(--accent)}
+@media (max-width:520px){
+  .chan li{flex-wrap:wrap;gap:6px 12px}
+  .chan li>span:first-child{flex:0 0 100%}
+  .copy{margin-left:0}
+}
+
+.form{display:flex;flex-direction:column;gap:16px;padding:clamp(22px,3vw,34px);
+  border:1px solid var(--border);border-radius:22px;
+  background:linear-gradient(160deg,rgba(21,24,33,.94),rgba(8,9,13,.76));
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.form-head{color:var(--accent);margin-bottom:4px}
+.fld{position:relative}
+.fld input,.fld textarea{width:100%;padding:21px 16px 10px;border-radius:12px;
+  border:1px solid var(--border);background:rgba(8,9,13,.6);color:var(--text);
+  font:inherit;font-size:.93rem;resize:vertical;
+  transition:border-color .3s ease,background-color .3s ease}
+.fld textarea{min-height:104px}
+.fld label{position:absolute;left:17px;top:15px;color:var(--muted);font-size:.9rem;
+  pointer-events:none;transform-origin:left top;
+  transition:transform .28s var(--ease),color .28s ease}
+.fld input:focus,.fld textarea:focus{border-color:var(--accent);background:rgba(8,9,13,.9);outline:none}
+.fld input:focus+label,.fld textarea:focus+label,
+.fld input:not(:placeholder-shown)+label,.fld textarea:not(:placeholder-shown)+label{
+  transform:translateY(-9px) scale(.72);color:var(--accent)}
+.fld.is-bad input,.fld.is-bad textarea{border-color:#FF6B6B}
+.fld.is-bad label{color:#FF6B6B}
+.err{min-height:0;color:#FF8585;font-size:.76rem;margin-top:6px;display:none}
+.fld.is-bad .err{display:block}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.btn--full{width:100%;margin-top:4px}
+.spin{display:none;width:15px;height:15px;border-radius:50%;
+  border:2px solid rgba(10,12,7,.3);border-top-color:#0A0C07;animation:spin .7s linear infinite}
+#send.is-busy{pointer-events:none;opacity:.8}
+#send.is-busy .send-txt{opacity:.55}
+#send.is-busy .spin{display:block}
+.form-status{font-size:.86rem;display:none;padding:13px 15px;border-radius:12px;line-height:1.5}
+.form-status.is-ok{display:block;color:var(--accent);border:1px solid rgba(184,255,69,.35);
+  background:rgba(184,255,69,.07)}
+.form-status.is-bad{display:block;color:#FF8585;border:1px solid rgba(255,107,107,.35);
+  background:rgba(255,107,107,.07)}
+.form-status button{margin-top:9px;padding:6px 13px;border-radius:99px;border:1px solid currentColor;
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase}
+.form .note b{font-family:var(--mono);color:var(--accent-2);font-weight:500}
+</style>
+
+<!-- ═════════ FOOTER ═════════ -->
+<footer class="foot" id="foot">
+  <div class="foot-bg" aria-hidden="true"><span class="foot-word">NIKHIL.DEV</span></div>
+  <div class="wrap foot-wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="Nikhil Dev, back to top">
+          <span class="brand-box">N</span>
+          <span class="brand-txt">NIKHIL<span class="brand-dot">.</span>DEV</span>
+        </a>
+        <p class="foot-state">Engineering digital experiences.<br>Building what's next.</p>
+      </div>
+
+      <nav class="foot-nav" aria-label="Footer">
+        <p class="mono foot-h">Sections</p>
+        <a href="#about">About</a><a href="#expertise">Expertise</a>
+        <a href="#work">Projects</a><a href="#process">Process</a>
+        <a href="#experience">Experience</a><a href="#code">Activity</a>
+      </nav>
+
+      <div class="foot-soc">
+        <p class="mono foot-h">Elsewhere</p>
+        <a href="#" data-link="" data-kind="repo">GitHub</a>
+        <a href="#" data-link="" data-kind="linkedin">LinkedIn</a>
+        <a href="#" data-link="" data-kind="x">X</a>
+        <a href="mailto:hello@example.com">Email</a>
+      </div>
+
+      <div class="foot-cta">
+        <p class="mono foot-h">Start something</p>
+        <a class="btn mag" href="#contact" data-cursor="Talk"><span>Let's Talk</span></a>
+      </div>
+    </div>
+
+    <div class="foot-bot">
+      <p class="mono">© <span id="year">2026</span> Nikhil Dev. All rights reserved.</p>
+      <p class="mono foot-built">Built with Next.js, TypeScript &amp; a lot of small decisions</p>
+      <button class="top mono" id="toTop">
+        Back to top
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<style>
+.foot{position:relative;z-index:1;overflow:hidden;border-top:1px solid var(--border);
+  background:linear-gradient(180deg,rgba(16,18,24,.4),rgba(8,9,13,1))}
+.foot-bg{position:absolute;left:0;right:0;bottom:-2.2vw;pointer-events:none;overflow:hidden;
+  mask-image:linear-gradient(transparent,#000 90%)}
+.foot-word{display:block;font-family:var(--display);font-weight:900;font-stretch:118%;
+  font-size:19vw;line-height:.8;letter-spacing:-.05em;white-space:nowrap;text-align:center;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07)}
+.foot-wrap{position:relative;z-index:1;padding:clamp(48px,7vw,80px) var(--gut) 24px}
+.foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:clamp(26px,4vw,46px);
+  padding-bottom:clamp(34px,5vw,54px);border-bottom:1px solid var(--border-2)}
+@media (max-width:860px){.foot-top{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.foot-top{grid-template-columns:1fr;gap:30px}}
+.foot-brand{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.foot-state{color:var(--muted);font-size:.92rem}
+.foot-h{color:var(--muted);opacity:.7;margin-bottom:14px}
+.foot-nav,.foot-soc,.foot-cta{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+.foot-nav a,.foot-soc a{color:var(--muted);font-size:.9rem;transition:color .3s ease,transform .3s var(--ease)}
+.foot-nav a:hover,.foot-soc a:hover{color:var(--accent);transform:translateX(3px)}
+.foot-bot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;
+  justify-content:space-between;padding-top:22px;color:var(--muted)}
+.foot-built{opacity:.55}
+.top{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;
+  border:1px solid var(--border);color:var(--muted);
+  transition:color .3s ease,border-color .3s ease,transform .4s var(--ease)}
+.top svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;
+  transition:transform .4s var(--ease)}
+.top:hover{color:var(--accent);border-color:var(--accent)}
+.top:hover svg{transform:translateY(-3px)}
+</style>
+
+<!-- ═════════ CASE STUDY OVERLAY ═════════ -->
+<div class="case" id="case" hidden role="dialog" aria-modal="true" aria-labelledby="caseTitle">
+  <div class="case-top">
+    <div class="case-top-in">
+      <p class="mono" id="caseCat">Case study</p>
+      <button class="case-x" id="caseX" aria-label="Close case study">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <span class="case-prog" aria-hidden="true"><i id="caseProg"></i></span>
+  </div>
+  <div class="case-scroll" id="caseScroll"><div class="case-in" id="caseBody"></div></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<style>
+.case{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;
+  animation:caseIn .5s var(--ease) both}
+.case[hidden]{display:none}
+@keyframes caseIn{from{opacity:0;transform:translateY(3%) scale(.99)}}
+.case-top{position:relative;flex:0 0 auto;border-bottom:1px solid var(--border);
+  background:rgba(8,9,13,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.case-top-in{max-width:var(--col);margin:0 auto;padding:16px var(--gut);
+  display:flex;align-items:center;justify-content:space-between;gap:16px}
+.case-top-in p{color:var(--accent)}
+.case-x{width:38px;height:38px;display:grid;place-content:center;border-radius:50%;
+  border:1px solid var(--border);transition:border-color .3s ease,transform .4s var(--ease)}
+.case-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.case-x:hover{border-color:var(--accent);color:var(--accent);transform:rotate(90deg)}
+.case-prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:rgba(255,255,255,.05)}
+.case-prog i{display:block;height:100%;width:0;background:var(--accent)}
+.case-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.case-in{max-width:var(--col);margin:0 auto;padding:clamp(40px,7vw,86px) var(--gut) clamp(60px,10vw,120px)}
+
+.case-hero{margin-bottom:clamp(40px,6vw,70px)}
+.case-hero h2{font-size:clamp(2.3rem,8vw,5.4rem);font-stretch:114%;letter-spacing:-.05em;
+  margin-bottom:20px}
+.case-tagline{color:var(--muted);font-size:clamp(1rem,1.9vw,1.24rem);max-width:52ch;margin-bottom:28px}
+.case-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;
+  background:var(--border-2);border:1px solid var(--border-2);border-radius:16px;overflow:hidden}
+.case-facts div{padding:16px 18px;background:var(--card)}
+.case-facts dt{color:var(--muted);font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;
+  text-transform:uppercase;margin-bottom:7px}
+.case-facts dd{margin:0;font-size:.92rem;font-weight:500}
+.case-block{padding-top:clamp(32px,4.5vw,54px);margin-top:clamp(32px,4.5vw,54px);
+  border-top:1px solid var(--border-2);display:grid;
+  grid-template-columns:minmax(0,.4fr) minmax(0,1fr);gap:clamp(16px,3vw,44px)}
+@media (max-width:860px){.case-block{grid-template-columns:1fr;gap:16px}}
+.case-block h3{font-size:clamp(1.2rem,2.4vw,1.65rem);font-stretch:108%;letter-spacing:-.03em}
+.case-block h3 .mono{display:block;color:var(--accent);font-size:.6rem;margin-bottom:9px;
+  font-weight:500;letter-spacing:.18em}
+.case-block p{color:var(--muted);max-width:66ch;margin-bottom:14px}
+.case-block p:last-child{margin-bottom:0}
+.case-block ul{margin:0 0 14px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.case-block ul li{position:relative;padding-left:20px;color:var(--muted)}
+.case-block ul li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;
+  border-radius:50%;background:var(--accent);opacity:.75}
+.case-block ul li b{color:var(--text);font-weight:600}
+.case-stack{display:flex;flex-wrap:wrap;gap:7px}
+.case-stack span{padding:7px 14px;border-radius:99px;border:1px solid var(--border);
+  background:var(--card);font-family:var(--mono);font-size:.6rem;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--muted)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.shot{aspect-ratio:16/10;border-radius:14px;border:1px dashed rgba(255,255,255,.17);
+  display:grid;place-content:center;gap:8px;justify-items:center;color:var(--muted);
+  background:linear-gradient(160deg,rgba(21,24,33,.9),rgba(16,18,24,.4))}
+.shot span{font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase}
+.shot svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;opacity:.5}
+.case-foot{display:flex;flex-wrap:wrap;gap:12px;padding-top:clamp(32px,4.5vw,54px);
+  margin-top:clamp(32px,4.5vw,54px);border-top:1px solid var(--border-2)}
+.case-ph{display:inline-flex;align-items:center;gap:9px;margin-bottom:clamp(30px,4vw,44px);
+  padding:9px 15px;border:1px dashed rgba(120,101,255,.45);border-radius:99px;
+  background:rgba(120,101,255,.06);color:var(--muted);font-family:var(--mono);
+  font-size:.58rem;letter-spacing:.14em;text-transform:uppercase}
+.case-ph i{width:5px;height:5px;border-radius:50%;background:var(--accent-2)}
+
+.toast{position:fixed;left:50%;bottom:26px;z-index:260;transform:translate(-50%,160%);
+  max-width:min(440px,calc(100vw - 32px));padding:13px 19px;border-radius:14px;
+  border:1px solid var(--border);background:rgba(21,24,33,.97);color:var(--text);
+  font-size:.86rem;line-height:1.45;box-shadow:0 18px 50px rgba(0,0,0,.55);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:transform .5s var(--ease),opacity .4s ease;opacity:0}
+.toast.is-up{transform:translate(-50%,0);opacity:1}
+.toast b{color:var(--accent);font-family:var(--mono);font-size:.76rem;font-weight:500}
+</style>
+
+</main>
+
+<script>
+/* ════════════════════════════════════════════════════════════════════════════
+   NIKHIL.DEV — behaviour
+   Every editable value lives in SITE and CASES. Nothing below invents content.
+   ════════════════════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+
+/* ── 1. CENTRALISED SITE DATA ─────────────────────────────────────────────── */
+var SITE = {
+  careerStart: '2025-07-01',         // experience counts forward from here
+  email: 'hello@example.com',
+  formEndpoint: '',                 // e.g. 'https://formspree.io/f/xxxx'
+  githubUser: '',                   // e.g. 'nikhildev'
+  links: {
+    demo:     '',                   // per-project overrides live in CASES
+    repo:     '',                   // https://github.com/<user>
+    linkedin: '',                   // https://linkedin.com/in/<handle>
+    x:        '',                   // https://x.com/<handle>
+    profile:  ''                    // https://github.com/<user>
+  }
+};
+
+var $  = function(s,r){ return (r||document).querySelector(s); };
+var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+var clamp = function(v,a,b){ return v<a?a:v>b?b:v; };
+var lerp  = function(a,b,t){ return a+(b-a)*t; };
+
+/* ── 2. TOAST ─────────────────────────────────────────────────────────────── */
+var toastEl = $('#toast'), toastT;
+function toast(html){
+  if(!toastEl) return;
+  toastEl.innerHTML = html;
+  toastEl.classList.add('is-up');
+  clearTimeout(toastT);
+  toastT = setTimeout(function(){ toastEl.classList.remove('is-up'); }, 4200);
+}
+
+/* ── 3. LINK WIRING — real href when set, honest toast when not ──────────── */
+var KIND_LABEL = { demo:'Live demo URL', repo:'GitHub URL', linkedin:'LinkedIn URL',
+                   x:'X / social URL', profile:'GitHub profile URL' };
+function wireLinks(root){
+  $$('[data-kind]', root).forEach(function(a){
+    var kind = a.getAttribute('data-kind');
+    var url  = a.getAttribute('data-link') || SITE.links[kind] || '';
+    if(url){
+      a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.removeAttribute('data-pending');
+    }else{
+      a.setAttribute('data-pending','1');
+      a.setAttribute('aria-describedby','toast');
+    }
+  });
+}
+document.addEventListener('click', function(e){
+  var a = e.target.closest('[data-pending]');
+  if(!a) return;
+  e.preventDefault();
+  var kind = a.getAttribute('data-kind') || 'demo';
+  toast('<b>Link not set</b><br>Add the ' + (KIND_LABEL[kind]||'URL') +
+        ' to <b>SITE.links.' + kind + '</b> and this button goes live.');
+});
+
+/* ── 4. BOOT SEQUENCE ─────────────────────────────────────────────────────── */
+var boot = $('#boot');
+if(boot){
+  var killBoot = function(){ if(boot && boot.parentNode) boot.parentNode.removeChild(boot); };
+  if(reduced) killBoot(); else setTimeout(killBoot, 1900);
+}
+
+/* ── 5. SCROLL REVEALS — armed only once JS is confirmed running ──────────── */
+var revealables = $$('.rv');
+if(revealables.length && !reduced && 'IntersectionObserver' in window){
+  document.documentElement.classList.add('anim');
+  var ro = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); ro.unobserve(en.target); }
+    });
+  }, { rootMargin:'0px 0px -12% 0px', threshold:0.08 });
+  revealables.forEach(function(el){ ro.observe(el); });
+  // watchdog: if anything stalls, make every element visible and stand down
+  setTimeout(function(){
+    revealables.forEach(function(el){ el.classList.add('in'); });
+  }, 4000);
+}
+
+/* ── 6. SCROLL PROGRESS + STICKY NAV ─────────────────────────────────────── */
+var nav = $('#nav'), progBar = $('#progBar');
+var spine = $('#spine'), stepsEl = $('#steps'), stepEls = $$('.step');
+var ticking = false;
+
+function onScroll(){
+  var y = window.scrollY || window.pageYOffset;
+  var max = document.documentElement.scrollHeight - window.innerHeight;
+  if(progBar) progBar.style.width = (max>0 ? (y/max)*100 : 0) + '%';
+  if(nav) nav.classList.toggle('is-stuck', y > 24);
+
+  if(spine && stepsEl){
+    var r = stepsEl.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var t = clamp((vh*0.72 - r.top) / (r.height || 1), 0, 1);
+    spine.style.transform = 'scaleY(' + t.toFixed(4) + ')';
+    var mid = vh * 0.5;
+    stepEls.forEach(function(st){
+      var sr = st.getBoundingClientRect();
+      st.classList.toggle('is-live', sr.top < mid && sr.bottom > mid*0.45);
+    });
+  }
+  syncActive();
+  ticking = false;
+}
+function queueScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }
+window.addEventListener('scroll', queueScroll, { passive:true });
+window.addEventListener('resize', queueScroll);
+
+/* ── 7. NAV ACTIVE INDICATOR + MOBILE SHEET ──────────────────────────────── */
+var navLinks = $$('.nav-links a'), pill = $('#navPill');
+function movePill(el){
+  if(!pill || !el) return;
+  pill.style.width = el.offsetWidth + 'px';
+  pill.style.transform = 'translateX(' + el.offsetLeft + 'px)';
+  pill.style.opacity = '1';
+}
+function setActive(id){
+  var hit = null;
+  navLinks.forEach(function(a){
+    var on = a.getAttribute('data-nav') === id;
+    a.classList.toggle('is-on', on);
+    if(on) hit = a;
+  });
+  if(hit) movePill(hit);
+}
+var sections = $$('[data-section]');
+var currentId = '';
+function syncActive(){
+  if(!sections.length) return;
+  var line = window.innerHeight * 0.34, pick = sections[0];
+  for(var i=0; i<sections.length; i++){
+    if(sections[i].getBoundingClientRect().top <= line) pick = sections[i];
+  }
+  // at the very bottom the last section wins even if it never crosses the line
+  if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2){
+    pick = sections[sections.length-1];
+  }
+  var id = pick.getAttribute('data-section');
+  if(id !== currentId){ currentId = id; setActive(id); }
+}
+window.addEventListener('load', function(){
+  var on = $('.nav-links a.is-on'); if(on) movePill(on);
+});
+
+var burger = $('#burger'), sheet = $('#sheet');
+function closeSheet(){
+  if(!sheet) return;
+  sheet.hidden = true;
+  burger.setAttribute('aria-expanded','false');
+  burger.setAttribute('aria-label','Open menu');
+  document.body.style.overflow = '';
+}
+if(burger && sheet){
+  burger.addEventListener('click', function(){
+    var open = burger.getAttribute('aria-expanded') === 'true';
+    if(open){ closeSheet(); return; }
+    sheet.hidden = false;
+    burger.setAttribute('aria-expanded','true');
+    burger.setAttribute('aria-label','Close menu');
+    document.body.style.overflow = 'hidden';
+  });
+  $$('a', sheet).forEach(function(a){ a.addEventListener('click', closeSheet); });
+}
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && sheet && !sheet.hidden) closeSheet();
+});
+
+/* ── 8. CUSTOM CURSOR + MAGNETIC BUTTONS ─────────────────────────────────── */
+if(finePointer && !reduced){
+  var ring = $('#curRing'), dot = $('#curDot');
+  var lbl = document.createElement('div');
+  lbl.className = 'cur-lbl'; lbl.setAttribute('aria-hidden','true');
+  document.body.appendChild(lbl);
+
+  var mx = window.innerWidth/2, my = window.innerHeight/2, rx = mx, ry = my;
+  var shown = false;
+
+  window.addEventListener('mousemove', function(e){
+    mx = e.clientX; my = e.clientY;
+    if(!shown){ shown = true; document.body.classList.add('cur-on'); }
+    dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+    lbl.style.transform = 'translate(' + (mx+16) + 'px,' + (my+16) + 'px)';
+  }, { passive:true });
+
+  (function spinCursor(){
+    rx = lerp(rx, mx, 0.18); ry = lerp(ry, my, 0.18);
+    ring.style.transform = 'translate(' + rx.toFixed(2) + 'px,' + ry.toFixed(2) + 'px)';
+    requestAnimationFrame(spinCursor);
+  })();
+
+  var GROW = 'a,button,.skill,.card,.fil,.cat,input,textarea,.jrn-item';
+  document.addEventListener('mouseover', function(e){
+    var t = e.target.closest(GROW);
+    document.body.classList.toggle('cur-grow', !!t);
+    var text = t && t.getAttribute('data-cursor');
+    lbl.textContent = text || '';
+    lbl.style.opacity = text ? '1' : '0';
+  });
+  document.addEventListener('mouseleave', function(){
+    document.body.classList.remove('cur-on','cur-grow');
+    shown = false;
+  });
+
+  // magnetic pull
+  $$('.mag').forEach(function(el){
+    el.addEventListener('mousemove', function(e){
+      var r = el.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width/2)) / r.width;
+      var dy = (e.clientY - (r.top + r.height/2)) / r.height;
+      el.style.transform = 'translate(' + (dx*11).toFixed(2) + 'px,' + (dy*8).toFixed(2) + 'px)';
+    });
+    el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
+  });
+}
+
+/* ── 9. HERO ORB — hand-rolled projected icosphere on canvas 2D ──────────── */
+(function orbScene(){
+  var cv = $('#orb'); if(!cv) return;
+  var ctx = cv.getContext('2d', { alpha:true }); if(!ctx) return;
+  var fpsOut = $('#orbFps');
+
+  function norm(p){
+    var l = Math.hypot(p[0],p[1],p[2]) || 1;
+    return [p[0]/l, p[1]/l, p[2]/l];
+  }
+  function icosphere(sub){
+    var t = (1+Math.sqrt(5))/2;
+    var verts = [[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],
+                 [0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]].map(norm);
+    var faces = [[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],
+                 [11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],
+                 [3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+    for(var s=0; s<sub; s++){
+      var cache = {}, next = [];
+      var mid = function(a,b){
+        var k = a<b ? a+'_'+b : b+'_'+a;
+        if(k in cache) return cache[k];
+        verts.push(norm([verts[a][0]+verts[b][0], verts[a][1]+verts[b][1], verts[a][2]+verts[b][2]]));
+        cache[k] = verts.length-1;
+        return cache[k];
+      };
+      faces.forEach(function(f){
+        var ab = mid(f[0],f[1]), bc = mid(f[1],f[2]), ca = mid(f[2],f[0]);
+        next.push([f[0],ab,ca],[f[1],bc,ab],[f[2],ca,bc],[ab,bc,ca]);
+      });
+      faces = next;
+    }
+    var seen = {}, edges = [];
+    faces.forEach(function(f){
+      [[f[0],f[1]],[f[1],f[2]],[f[2],f[0]]].forEach(function(e){
+        var k = e[0]<e[1] ? e[0]+'_'+e[1] : e[1]+'_'+e[0];
+        if(!(k in seen)){ seen[k] = 1; edges.push(e); }
+      });
+    });
+    return { verts:verts, edges:edges };
+  }
+
+  var small = window.innerWidth < 760;
+  var mesh  = icosphere(small ? 1 : 2);
+  var DUST  = small ? 26 : 64;
+  var dust  = [];
+  for(var i=0; i<DUST; i++){
+    var u = Math.random()*Math.PI*2, v = Math.acos(2*Math.random()-1);
+    dust.push({
+      p: [Math.sin(v)*Math.cos(u), Math.sin(v)*Math.sin(u), Math.cos(v)],
+      r: 1.3 + Math.random()*0.42,
+      s: 0.4 + Math.random()*0.9
+    });
+  }
+
+  var W=0, H=0, dpr=1;
+  function size(){
+    var r = cv.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, Math.round(r.width));
+    H = Math.max(1, Math.round(r.height));
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  size();
+  var ro2 = ('ResizeObserver' in window) ? new ResizeObserver(size) : null;
+  if(ro2) ro2.observe(cv); else window.addEventListener('resize', size);
+
+  var tx=0, ty=0, ax=0, ay=0, spinY=0, live=true, t0=performance.now();
+  var frames=0, fpsAt=t0;
+
+  var host = cv.closest('.hero') || cv;
+  host.addEventListener('mousemove', function(e){
+    var r = host.getBoundingClientRect();
+    tx = ((e.clientY - (r.top + r.height/2)) / r.height) * 0.72;
+    ty = ((e.clientX - (r.left + r.width/2)) / r.width) * 0.95;
+  }, { passive:true });
+  host.addEventListener('mouseleave', function(){ tx = 0; ty = 0; });
+
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){ live = en[0].isIntersecting; },
+      { threshold:0 }).observe(cv);
+  }
+
+  function rot(p, cx, sx, cy, sy){
+    var y1 = p[1]*cx - p[2]*sx, z1 = p[1]*sx + p[2]*cx;
+    var x2 = p[0]*cy + z1*sy,   z2 = -p[0]*sy + z1*cy;
+    return [x2, y1, z2];
+  }
+
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(!live && !reduced) return;
+
+    var dt = Math.min((now - t0)/1000, 0.05); t0 = now;
+    if(!reduced) spinY += dt*0.21;
+    ax = lerp(ax, tx, 0.055); ay = lerp(ay, ty, 0.055);
+
+    var breathe = reduced ? 1 : 1 + Math.sin(now/2600)*0.022;
+    var R  = Math.min(W,H) * 0.3 * breathe;
+    var cx0 = W/2, cy0 = H*0.47, FOV = 2.6;
+
+    var rX = ax, rY = spinY + ay;
+    var cX = Math.cos(rX), sX = Math.sin(rX), cY = Math.cos(rY), sY = Math.sin(rY);
+
+    ctx.clearRect(0,0,W,H);
+
+    // core bloom
+    var g = ctx.createRadialGradient(cx0, cy0, 0, cx0, cy0, R*1.65);
+    g.addColorStop(0,   'rgba(120,101,255,0.30)');
+    g.addColorStop(0.45,'rgba(120,101,255,0.08)');
+    g.addColorStop(1,   'rgba(120,101,255,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(cx0, cy0, R*1.65, 0, Math.PI*2); ctx.fill();
+
+    // project mesh
+    var pts = new Array(mesh.verts.length);
+    for(var i=0; i<mesh.verts.length; i++){
+      var q = rot(mesh.verts[i], cX, sX, cY, sY);
+      var k = FOV / (FOV - q[2]);
+      pts[i] = [cx0 + q[0]*R*k, cy0 + q[1]*R*k, q[2], k];
+    }
+
+    // edges, depth-sorted alpha
+    ctx.lineWidth = 1;
+    for(var e=0; e<mesh.edges.length; e++){
+      var a = pts[mesh.edges[e][0]], b = pts[mesh.edges[e][1]];
+      var depth = (a[2] + b[2]) / 2;
+      var al = 0.055 + Math.pow((depth+1)/2, 2.4) * 0.5;
+      ctx.strokeStyle = 'rgba(184,255,69,' + al.toFixed(3) + ')';
+      ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+    }
+
+    // nodes
+    for(var n=0; n<pts.length; n++){
+      var p = pts[n];
+      if(p[2] < -0.25) continue;
+      var f = (p[2]+1)/2;
+      ctx.fillStyle = 'rgba(245,245,247,' + (0.1 + f*0.72).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(p[0], p[1], 0.7 + f*1.5, 0, Math.PI*2); ctx.fill();
+    }
+
+    // orbiting dust
+    for(var d=0; d<dust.length; d++){
+      var o = dust[d];
+      var dq = rot(o.p, Math.cos(rX*0.6), Math.sin(rX*0.6),
+                        Math.cos(rY*o.s*1.35), Math.sin(rY*o.s*1.35));
+      var dk = FOV / (FOV - dq[2]);
+      var df = (dq[2]+1)/2;
+      ctx.fillStyle = (d % 3 === 0)
+        ? 'rgba(184,255,69,' + (0.12 + df*0.6).toFixed(3) + ')'
+        : 'rgba(120,101,255,' + (0.12 + df*0.55).toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.arc(cx0 + dq[0]*R*o.r*dk, cy0 + dq[1]*R*o.r*dk, 0.6 + df*1.1, 0, Math.PI*2);
+      ctx.fill();
+    }
+
+    frames++;
+    if(fpsOut && now - fpsAt > 600){
+      fpsOut.textContent = Math.round(frames * 1000 / (now - fpsAt)) + ' fps';
+      frames = 0; fpsAt = now;
+    }
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ── 10. EXPERTISE — category filter + live readout ──────────────────────── */
+(function skills(){
+  var cloud = $('#cloud'); if(!cloud) return;
+  var tiles = $$('.skill', cloud);
+  var roCat = $('#roCat'), roName = $('#roName'), roDesc = $('#roDesc');
+  var CAT = { frontend:'Frontend', backend:'Backend', database:'Database',
+              tools:'Tools & workflow' };
+  var base = { cat:'Hover a technology', name: roName.textContent, desc: roDesc.textContent };
+
+  function show(t){
+    if(!t){ roCat.textContent = base.cat; roName.textContent = base.name;
+            roDesc.textContent = base.desc; return; }
+    roCat.textContent  = CAT[t.getAttribute('data-cat')] || '';
+    roName.textContent = t.textContent.trim();
+    roDesc.textContent = t.getAttribute('data-desc') || '';
+  }
+  tiles.forEach(function(t){
+    t.addEventListener('mouseenter', function(){ show(t); });
+    t.addEventListener('focus',      function(){ show(t); });
+    t.addEventListener('click',      function(){ show(t);
+      tiles.forEach(function(o){ o.classList.remove('is-live'); });
+      t.classList.add('is-live');
+    });
+  });
+  cloud.addEventListener('mouseleave', function(){
+    var held = cloud.querySelector('.skill.is-live');
+    show(held || null);
+  });
+
+  $$('.cat').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var c = btn.getAttribute('data-cat');
+      $$('.cat').forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      if(c === 'all'){
+        cloud.classList.remove('is-filtered');
+        tiles.forEach(function(t){ t.classList.remove('match'); });
+        base.name = tiles.length + ' technologies';
+        base.desc = 'Across the front end, the server, the data layer, and the tooling that holds it together.';
+      }else{
+        cloud.classList.add('is-filtered');
+        var n = 0;
+        tiles.forEach(function(t){
+          var hit = t.getAttribute('data-cat') === c;
+          t.classList.toggle('match', hit);
+          if(hit) n++;
+        });
+        base.name = n + ' in ' + CAT[c];
+        base.desc = 'Hover or tab through the highlighted technologies to read what each one does here.';
+      }
+      base.cat = 'Layer';
+      tiles.forEach(function(t){ t.classList.remove('is-live'); });
+      show(null);
+    });
+  });
+})();
+
+/* ── 11. PROJECT FILTERS ─────────────────────────────────────────────────── */
+(function projectFilters(){
+  var grid = $('#cards'); if(!grid) return;
+  var cards = $$('.card', grid), empty = $('#empty');
+  $$('.fil').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var f = btn.getAttribute('data-fil');
+      $$('.fil').forEach(function(b){ b.classList.toggle('is-on', b === btn); });
+      if(f === 'all'){
+        grid.classList.remove('is-filtered');
+        cards.forEach(function(c){ c.classList.remove('match'); });
+        if(empty) empty.hidden = true;
+        return;
+      }
+      grid.classList.add('is-filtered');
+      var n = 0;
+      cards.forEach(function(c){
+        var hit = c.getAttribute('data-fil') === f;
+        c.classList.toggle('match', hit);
+        if(hit) n++;
+      });
+      if(empty) empty.hidden = n > 0;
+    });
+  });
+})();
+
+/* ── 12. CASE STUDIES — centralised content, rendered into the overlay ───── */
+var CASES = {
+  atlas: {
+    title:'Atlas Commerce', cat:'Full Stack Application',
+    tagline:'A storefront and an admin console sharing one typed API, from catalogue through to fulfilment.',
+    facts:{ Role:'Design & build', Timeline:'[duration]', Type:'Full stack', Status:'Placeholder' },
+    overview:['A two-surface commerce build: a public storefront optimised for first paint and a private admin console optimised for throughput. Both consume the same typed API, so a change to the product schema surfaces as a compile error in each client rather than a runtime surprise.','Written as a reference architecture — the kind of project that proves you can hold auth, money and inventory in your head at the same time.'],
+    problem:['Commerce apps fail at the seams. The storefront needs to be fast and mostly static; the admin needs to be live and heavily interactive. Teams usually solve this by building two codebases that drift apart until the product page and the product editor disagree about what a product is.','The constraint was one source of truth for the domain, two rendering strategies on top of it, and no duplicated validation.'],
+    solution:['A single typed contract defines every entity once. The storefront renders statically where it can and streams where it must; the admin is a client-side app behind an auth boundary. Validation schemas are shared, so the same rules run on the form and on the route handler.','Money is stored in minor units as integers. Inventory changes go through a transaction that cannot oversell. Both decisions are boring and both are the point.'],
+    stack:['Next.js','TypeScript','Node.js','PostgreSQL','Tailwind CSS','REST APIs'],
+    process:[
+      ['Modelled the domain first','Products, variants, carts and orders on paper before a line of code — variants are where commerce schemas usually go wrong.'],
+      ['Built the API as the contract','Route handlers with shared validation schemas, so the types and the runtime checks cannot disagree.'],
+      ['Storefront as static-first','Catalogue pages prerendered, cart and checkout dynamic, product availability revalidated on write.'],
+      ['Admin behind a boundary','Role-based route protection on the server, not hidden buttons on the client.'],
+      ['Hardened the money paths','Integer minor units, idempotent order creation, transactional stock decrements.']
+    ],
+    features:['Catalogue with variants, options and per-variant stock','Persistent cart that survives sign-in and device change','Checkout flow with server-validated totals','Order management and fulfilment states in the admin','Role-based access control enforced server-side','Typed API client generated from one schema'],
+    shots:3,
+    challenges:[
+      ['Keeping two clients honest','Early on the admin and storefront each had their own product type. Collapsing them into one shared module broke the build in nine places, which was the fastest code review the project ever got.'],
+      ['Stock under concurrency','Two shoppers, one unit left. Solved with a conditional update inside a transaction rather than a read-then-write, so the database refuses the second sale instead of the app apologising for it.'],
+      ['Cache invalidation on write','Static catalogue pages need to stop being stale the moment stock changes. Tag-based revalidation triggered from the write path, not a timer.']
+    ],
+    results:['This is a placeholder project, so there are no measured results to report. When you replace it with your own build, put the real numbers here — Lighthouse scores, response times, bundle size, anything you actually recorded. Leave it empty rather than filling it with figures you did not measure.']
+  },
+
+  pulse: {
+    title:'Pulse Analytics', cat:'SaaS Platform',
+    tagline:'Multi-tenant product analytics: ingest events, aggregate them, and render dashboards that stay readable at scale.',
+    facts:{ Role:'Design & build', Timeline:'[duration]', Type:'SaaS', Status:'Placeholder' },
+    overview:['An analytics platform split into three concerns: a thin ingestion endpoint that accepts events and returns immediately, a background aggregation pass that rolls raw events into time buckets, and a dashboard that only ever reads the rolled-up data.','Tenancy runs through every layer — a query that forgets its tenant should fail, not return someone else\'s numbers.'],
+    problem:['Dashboards get slow in a predictable way: they query raw events live. It works for a thousand rows and collapses at a million. Meanwhile multi-tenancy bolted on late is how analytics products leak data between customers.','Both problems needed deciding at the schema, not patching at the query.'],
+    solution:['Ingestion writes raw events and nothing else — no aggregation on the request path. A scheduled pass folds events into hourly and daily buckets per tenant and metric. The dashboard reads buckets, so query cost stops tracking event volume.','Every table carries a tenant key, every query is scoped through a helper that cannot be bypassed by accident, and the tests assert cross-tenant reads come back empty.'],
+    stack:['React','Express.js','MongoDB','Node.js','REST APIs','Authentication'],
+    process:[
+      ['Separated write from read','Ingestion endpoint does the minimum: validate, stamp, store, return 202.'],
+      ['Designed the bucket schema','Hourly and daily rollups keyed by tenant, metric and window — the shape the dashboard actually asks for.'],
+      ['Built the aggregation pass','Idempotent, re-runnable, and safe to run twice over the same window.'],
+      ['Scoped tenancy at the data layer','A single query helper applies the tenant filter, so no route can forget it.'],
+      ['Made the charts legible','Sensible tick counts, an emphasised endpoint, and an empty state that explains itself.']
+    ],
+    features:['Event ingestion endpoint with schema validation','Hourly and daily aggregation windows','Per-tenant isolation enforced at the query layer','Dashboard with date-range comparison','API keys with scoped permissions','Empty, loading and error states for every panel'],
+    shots:3,
+    challenges:[
+      ['Idempotent aggregation','Re-running a window has to produce the same buckets, not double them. Upserts keyed on the window, plus a watermark so a retried job skips completed work.'],
+      ['Charts that stay readable','Twelve series on one axis is a mess. Capped visible series, moved the rest into a ranked list, and let the user promote what they care about.'],
+      ['Clock skew from clients','Client timestamps drift and sometimes lie. Server stamps authoritatively and keeps the client value as a separate field for debugging.']
+    ],
+    results:['Placeholder — no measured results. Replace with real figures from your own deployment: ingestion throughput, dashboard query latency, cost per million events. Do not estimate them.']
+  },
+
+  threadline: {
+    title:'Threadline', cat:'Web Application',
+    tagline:'Realtime team threads with presence, typing state and a history that survives a dropped connection.',
+    facts:{ Role:'Design & build', Timeline:'[duration]', Type:'Realtime web app', Status:'Placeholder' },
+    overview:['A messaging app where the realtime layer is treated as an optimisation rather than the source of truth. Messages are persisted over HTTP and broadcast over a socket, so a lost connection costs liveness, not data.','The interesting work is all in the unhappy path: reconnects, out-of-order delivery, and the message you sent while offline.'],
+    problem:['Socket-first chat apps feel instant until the network wobbles. Then messages vanish, arrive twice, or appear in the wrong order, and the client has no way to tell which version of history is true.','The goal was an interface that feels immediate and a data model that is never ambiguous about what was actually said.'],
+    solution:['Every send writes through HTTP and returns a server-assigned sequence number. The socket carries the same message as a broadcast for everyone already connected. On reconnect the client asks for everything after its last known sequence and reconciles.','Optimistic messages render immediately with a pending flag and are replaced, not duplicated, when the server echo arrives — matched on a client-generated id.'],
+    stack:['React','Node.js','WebSockets','MongoDB','TypeScript','Express.js'],
+    process:[
+      ['Made persistence authoritative','HTTP write first, socket broadcast second. The socket is never the only record of a message.'],
+      ['Added monotonic sequencing','Server-assigned sequence per thread gives the client an unambiguous ordering and a resume point.'],
+      ['Built optimistic sends','Client id on every outgoing message so the echo reconciles instead of duplicating.'],
+      ['Handled reconnection properly','Backoff with jitter, then a gap fetch from the last known sequence.'],
+      ['Scoped presence and typing','Ephemeral state kept in memory with TTLs — never written to the database.']
+    ],
+    features:['Threaded conversations with unread tracking','Presence and typing indicators with automatic expiry','Optimistic sending with pending and failed states','Gap-filling resync after reconnect','Message editing and deletion with history','Keyboard-first navigation throughout'],
+    shots:3,
+    challenges:[
+      ['Duplicate echoes','The naive version showed every optimistic message twice. Fixed by reconciling on a client-generated id rather than content equality.'],
+      ['Presence that lied','Closed tabs left ghosts online. Heartbeats with a TTL mean presence expires on its own instead of relying on a clean disconnect.'],
+      ['Scroll anchoring','New messages must not yank the viewport while someone is reading history. Anchored to the nearest stable element and only auto-scrolled when already at the bottom.']
+    ],
+    results:['Placeholder — no measured results. Record your own reconnect times, message delivery latency and error rates once this is a real deployment.']
+  },
+
+  prism: {
+    title:'Prism Lab', cat:'Creative Experiment',
+    tagline:'A browser playground for generative motion, with the frame budget on screen while you push it.',
+    facts:{ Role:'Design & build', Timeline:'[duration]', Type:'Creative / WebGL', Status:'Placeholder' },
+    overview:['A sandbox for shader sketches: a set of scenes, a live parameter panel, and a visible frame budget so the cost of every slider is obvious while you drag it.','Built partly as a tool and mostly as an argument that performance work is more fun when the numbers are in front of you.'],
+    problem:['Creative coding experiments usually hide their cost. You add one more pass, it still looks fine on the machine you built it on, and then it drops to fifteen frames per second on a laptop.','The aim was a harness that makes the trade-off legible: change a parameter, watch the millisecond count move.'],
+    solution:['Each sketch declares its parameters as data, and the panel is generated from that declaration. A render loop tracks frame time with a rolling average and shows both the current cost and the headroom left in a 60fps budget.','Scenes are loaded on demand so the initial page carries one sketch, not twelve. Everything degrades to a static frame when reduced motion is requested.'],
+    stack:['Three.js','GLSL','TypeScript','Canvas','Vite'],
+    process:[
+      ['Declared parameters as data','Each sketch exports a parameter schema; the control panel is generated, never hand-written.'],
+      ['Instrumented the render loop','Rolling frame-time average, with the 16.7ms budget drawn as a line rather than a number to interpret.'],
+      ['Code-split every scene','Dynamic imports so an unused sketch costs nothing on load.'],
+      ['Moved work to the GPU','Per-instance attributes and vertex-shader animation instead of per-frame CPU updates.'],
+      ['Built the reduced-motion path','A single rendered frame, not a disabled canvas.']
+    ],
+    features:['Live parameter panel generated from each sketch\'s schema','Rolling frame-time readout against a 60fps budget','On-demand scene loading','Shareable parameter state in the URL','Static-frame fallback for reduced motion','Export the current frame as a PNG'],
+    shots:4,
+    challenges:[
+      ['Honest frame timing','Single-frame deltas are noise. A rolling window over sixty frames plus a visible worst case made the number trustworthy enough to act on.'],
+      ['Shader compilation stalls','Compiling on first interaction froze the UI. Moved to a warm-up pass during the loading state.'],
+      ['Mobile thermal throttling','Looks fine for twenty seconds, then halves. Scene complexity now scales from a measured frame time rather than a device sniff.']
+    ],
+    results:['Placeholder — no measured results. If you build this for real, the frame-time numbers are the whole story. Put the measured ones here.']
+  },
+
+  primitive: {
+    title:'Primitive UI', cat:'UI Engineering',
+    tagline:'An accessible component library where keyboard behaviour and focus management are solved once, in the primitives.',
+    facts:{ Role:'Design & build', Timeline:'[duration]', Type:'Component library', Status:'Placeholder' },
+    overview:['A token-driven component set built on the premise that accessibility is an architectural property, not a checklist item. Focus trapping, roving tabindex and reduced-motion handling live in the primitives, so product code inherits them by default.','Every component ships with its keyboard contract documented, because an undocumented contract is one a future change will break.'],
+    problem:['Most component libraries get accessibility approximately right and then lose it at the edges — a dialog that does not restore focus, a menu that traps a screen reader, a toast that announces nothing.','Fixing those one component at a time never holds. The behaviour has to be factored out.'],
+    solution:['A small set of behavioural primitives — focus scope, dismissable layer, roving focus, live announcer — composed into every interactive component. Visual style comes entirely from tokens, so the same primitives render in any brand.','Tests assert behaviour, not markup: the dialog test checks that focus returns to the trigger, not that a particular div exists.'],
+    stack:['React','TypeScript','Tailwind CSS','Radix patterns','Vitest'],
+    process:[
+      ['Factored out the behaviours','Focus scope, dismissable layer, roving focus and announcer as standalone primitives.'],
+      ['Defined the token contract','Colour, spacing, radius and motion as tokens, with no hard-coded values in any component.'],
+      ['Documented keyboard contracts','Each component\'s expected key handling written down and then tested against the document.'],
+      ['Tested behaviour over markup','Assertions about focus and announcements, so refactors do not break the suite for the wrong reason.'],
+      ['Audited with real tools','Keyboard-only passes and a screen reader, alongside automated checks.']
+    ],
+    features:['Dialog, popover, menu, tabs, combobox and toast','Focus restoration and scope trapping by default','Roving tabindex for every composite widget','Token-driven theming with light and dark parity','Reduced-motion variants built into every transition','Per-component keyboard contract documentation'],
+    shots:3,
+    challenges:[
+      ['Nested dismissable layers','A popover inside a dialog: which one does Escape close? Solved with a layer stack, so the topmost layer handles the key and the rest stay put.'],
+      ['Announcements that fired twice','Two live regions competing. Collapsed to a single announcer primitive with a queue.'],
+      ['Tokens versus escape hatches','Strict tokens get bypassed under deadline. Added a documented override slot so the escape hatch is visible in review rather than hidden in a class name.']
+    ],
+    results:['Placeholder — no measured results. Once this is real, report your audit outcomes and bundle size per component. No invented scores.']
+  }
+};
+
+(function caseStudies(){
+  var overlay = $('#case'), body = $('#caseBody'), catOut = $('#caseCat');
+  var scroller = $('#caseScroll'), prog = $('#caseProg'), closeBtn = $('#caseX');
+  if(!overlay) return;
+  var lastFocus = null;
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function list(items){
+    return '<ul>' + items.map(function(i){ return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>';
+  }
+  function pairs(items){
+    return '<ul>' + items.map(function(p){
+      return '<li><b>' + esc(p[0]) + '</b> — ' + esc(p[1]) + '</li>';
+    }).join('') + '</ul>';
+  }
+  function paras(items){
+    return items.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('');
+  }
+  function block(n, heading, inner){
+    return '<section class="case-block"><h3><span class="mono">' + n + '</span>' +
+           esc(heading) + '</h3><div>' + inner + '</div></section>';
+  }
+  function shots(n){
+    var out = '';
+    for(var i=1; i<=n; i++){
+      out += '<div class="shot"><svg viewBox="0 0 24 24" aria-hidden="true">' +
+             '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 15 5-5 4 4 3-3 6 6"/>' +
+             '<circle cx="9" cy="8.5" r="1.3"/></svg><span>Screenshot ' + i + '</span></div>';
+    }
+    return '<div class="shots">' + out + '</div>';
+  }
+
+  function render(key){
+    var c = CASES[key]; if(!c) return;
+    catOut.textContent = c.cat + ' / case study';
+    var facts = Object.keys(c.facts).map(function(k){
+      return '<div><dt>' + esc(k) + '</dt><dd>' + esc(c.facts[k]) + '</dd></div>';
+    }).join('');
+
+    body.innerHTML =
+      '<p class="case-ph"><i></i>Placeholder case study — structure ready for your real project</p>' +
+      '<header class="case-hero"><h2 id="caseTitle">' + esc(c.title) + '</h2>' +
+      '<p class="case-tagline">' + esc(c.tagline) + '</p>' +
+      '<dl class="case-facts">' + facts + '</dl></header>' +
+      block('01','Project overview',   paras(c.overview)) +
+      block('02','Problem statement',  paras(c.problem)) +
+      block('03','Proposed solution',  paras(c.solution)) +
+      block('04','Technology stack',
+        '<div class="case-stack">' + c.stack.map(function(s){
+          return '<span>' + esc(s) + '</span>'; }).join('') + '</div>') +
+      block('05','Development process', pairs(c.process)) +
+      block('06','Key features',        list(c.features)) +
+      block('07','Screenshots',
+        shots(c.shots) + '<p style="margin-top:14px">Drop real captures in here — the grid takes any aspect ratio.</p>') +
+      block('08','Challenges & solutions', pairs(c.challenges)) +
+      block('09','Results',             paras(c.results)) +
+      block('10','Live project & source',
+        '<div class="case-foot">' +
+        '<a class="btn btn--accent mag" href="#" data-kind="demo"><span>Live Project</span></a>' +
+        '<a class="btn mag" href="#" data-kind="repo"><span>Source Code</span></a>' +
+        '</div>');
+    wireLinks(body);
+  }
+
+  function open(key){
+    lastFocus = document.activeElement;
+    render(key);
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if(scroller) scroller.scrollTop = 0;
+    if(prog) prog.style.width = '0%';
+    closeBtn.focus();
+    if(location.hash !== '#case-' + key) history.replaceState(null, '', '#case-' + key);
+  }
+  function close(){
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+    if(location.hash.indexOf('#case-') === 0) history.replaceState(null, '', '#work');
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-case]');
+    if(t){ e.preventDefault(); open(t.getAttribute('data-case')); }
+  });
+  closeBtn.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !overlay.hidden) close();
+    if(e.key === 'Tab' && !overlay.hidden){
+      var f = $$('a[href],button:not([disabled])', overlay).filter(function(el){
+        return el.offsetParent !== null; });
+      if(!f.length) return;
+      var first = f[0], last = f[f.length-1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+  if(scroller && prog){
+    scroller.addEventListener('scroll', function(){
+      var m = scroller.scrollHeight - scroller.clientHeight;
+      prog.style.width = (m > 0 ? (scroller.scrollTop/m)*100 : 0) + '%';
+    }, { passive:true });
+  }
+  var h = location.hash;
+  if(h.indexOf('#case-') === 0 && CASES[h.slice(6)]) open(h.slice(6));
+})();
+
+/* ── 13. CONTRIBUTION GRID — empty by design, no invented counts ─────────── */
+(function heatmap(){
+  var heat = $('#heat'); if(!heat) return;
+  var weeks = 53, frag = document.createDocumentFragment();
+  for(var w=0; w<weeks; w++){
+    for(var d=0; d<7; d++){ frag.appendChild(document.createElement('i')); }
+  }
+  heat.appendChild(frag);
+})();
+
+/* ── 14. CONTACT FORM — validate, state, never claim a false send ────────── */
+(function contactForm(){
+  var form = $('#form'); if(!form) return;
+  var send = $('#send'), status = $('#status');
+  var FIELDS = ['name','email','subject','message'];
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function fieldOf(n){ return $('#f-' + n); }
+  function wrapOf(n){ return fieldOf(n).closest('.fld'); }
+  function errOf(n){ return $('#e-' + n); }
+
+  function check(n, quiet){
+    var el = fieldOf(n), v = el.value.trim(), msg = '';
+    if(!v){
+      msg = n === 'message' ? 'Tell me a little about the project.'
+          : 'Please fill in your ' + n + '.';
+    }else if(n === 'email' && !EMAIL.test(v)){
+      msg = 'That address looks incomplete — check for a typo.';
+    }else if(n === 'message' && v.length < 12){
+      msg = 'A few more words would help.';
+    }
+    if(!quiet){
+      wrapOf(n).classList.toggle('is-bad', !!msg);
+      errOf(n).textContent = msg;
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    }
+    return !msg;
+  }
+
+  FIELDS.forEach(function(n){
+    var el = fieldOf(n);
+    el.addEventListener('blur',  function(){ check(n); });
+    el.addEventListener('input', function(){
+      if(wrapOf(n).classList.contains('is-bad')) check(n);
+    });
+  });
+
+  function setStatus(kind, html){
+    status.className = 'form-status ' + (kind === 'ok' ? 'is-ok' : 'is-bad');
+    status.innerHTML = html;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    status.className = 'form-status';
+    status.innerHTML = '';
+
+    // honeypot: a real person never fills a field they cannot see
+    if($('#f-company').value.trim()){
+      setStatus('bad','Submission blocked. If you are a person and seeing this, email ' +
+        SITE.email + ' directly.');
+      return;
+    }
+
+    var bad = FIELDS.filter(function(n){ return !check(n); });
+    if(bad.length){
+      setStatus('bad','Nearly — ' + bad.length + (bad.length === 1 ? ' field needs' : ' fields need') +
+        ' attention above.');
+      fieldOf(bad[0]).focus();
+      return;
+    }
+
+    var payload = {
+      name:    fieldOf('name').value.trim(),
+      email:   fieldOf('email').value.trim(),
+      subject: fieldOf('subject').value.trim(),
+      message: fieldOf('message').value.trim()
+    };
+
+    send.classList.add('is-busy');
+    send.setAttribute('aria-busy','true');
+
+    var finish = function(){
+      send.classList.remove('is-busy');
+      send.removeAttribute('aria-busy');
+    };
+
+    if(!SITE.formEndpoint){
+      // No endpoint configured. Say so plainly rather than faking a success.
+      setTimeout(function(){
+        finish();
+        setStatus('ok',
+          '<b>Validated — but not sent.</b><br>No delivery endpoint is configured yet, so ' +
+          'nothing left this page. Set <b>SITE.formEndpoint</b> to go live, or copy the ' +
+          'message and email it to ' + SITE.email + '.' +
+          '<br><button type="button" id="copyMsg">Copy message</button>');
+        var cb = $('#copyMsg');
+        if(cb) cb.addEventListener('click', function(){
+          var text = 'From: ' + payload.name + ' <' + payload.email + '>\n' +
+                     'Subject: ' + payload.subject + '\n\n' + payload.message;
+          if(navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(text).then(function(){
+              cb.textContent = 'Copied';
+              toast('<b>Copied</b><br>Message is on your clipboard.');
+            }).catch(function(){ cb.textContent = 'Copy blocked'; });
+          }else{ cb.textContent = 'Copy unavailable'; }
+        });
+      }, 750);
+      return;
+    }
+
+    fetch(SITE.formEndpoint, {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      finish();
+      if(!r.ok) throw new Error('status ' + r.status);
+      form.reset();
+      FIELDS.forEach(function(n){ wrapOf(n).classList.remove('is-bad'); });
+      setStatus('ok','<b>Message sent.</b><br>Thanks — I\'ll come back to you soon.');
+    }).catch(function(){
+      finish();
+      setStatus('bad','<b>That didn\'t go through.</b><br>Something failed in transit. ' +
+        'Email ' + SITE.email + ' and it will reach me.');
+    });
+  });
+})();
+
+/* ── 15. COPY BUTTONS, YEAR, BACK TO TOP ─────────────────────────────────── */
+$$('[data-copy]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var v = btn.getAttribute('data-copy');
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(v).then(function(){
+        var was = btn.textContent;
+        btn.textContent = 'Copied';
+        toast('<b>Copied</b><br>' + v);
+        setTimeout(function(){ btn.textContent = was; }, 1800);
+      }).catch(function(){ toast('<b>Copy blocked</b><br>' + v); });
+    }else{ toast('<b>' + v + '</b><br>Copy it manually — the clipboard is unavailable here.'); }
+  });
+});
+
+var yearEl = $('#year');
+if(yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+var toTop = $('#toTop');
+if(toTop) toTop.addEventListener('click', function(){
+  window.scrollTo({ top:0, behavior: reduced ? 'auto' : 'smooth' });
+});
+
+/* ── 16. INIT ─────────────────────────────────────────────────────────────── */
+$$('[href^="mailto:"]').forEach(function(a){
+  a.href = 'mailto:' + SITE.email;
+  if(a.classList.contains('chan-a') || a.classList.contains('sheet-mail')) a.textContent = SITE.email;
+});
+$$('[data-copy="hello@example.com"]').forEach(function(b){ b.setAttribute('data-copy', SITE.email); });
+if(SITE.githubUser){
+  SITE.links.repo    = SITE.links.repo    || 'https://github.com/' + SITE.githubUser;
+  SITE.links.profile = SITE.links.profile || 'https://github.com/' + SITE.githubUser;
+}
+wireLinks(document);
+
+/* ── TENURE ───────────────────────────────────────────────────────────────── */
+/* Experience is counted from SITE.careerStart so it never reads stale.       */
+var tenure = (function(){
+  var start = new Date(SITE.careerStart + 'T00:00:00Z');
+  var now   = new Date();
+  var months = (now.getUTCFullYear() - start.getUTCFullYear()) * 12 +
+               (now.getUTCMonth() - start.getUTCMonth());
+  if(now.getUTCDate() < start.getUTCDate()) months -= 1;
+  if(months < 0) months = 0;
+  var label = start.toLocaleDateString('en-GB', { month:'short', year:'numeric', timeZone:'UTC' });
+  var span;
+  if(months < 1){ span = 'Just started'; }
+  else {
+    var y = Math.floor(months / 12), m = months % 12, parts = [];
+    if(y > 0) parts.push(y + (y === 1 ? ' yr' : ' yrs'));
+    if(m > 0) parts.push(m + (m === 1 ? ' mo' : ' mos'));
+    span = parts.join(' ');
+  }
+  return { months: months, span: span, startLabel: label };
+})();
+$$('[data-tenure]').forEach(function(el){
+  el.textContent = el.getAttribute('data-tenure') === 'from'
+    ? tenure.startLabel + ' — Present'
+    : tenure.span + ' (since ' + tenure.startLabel + ')';
+});
+
+onScroll();
+
+})();
+</script>
+
+</body>
+</html>
