@@ -136,8 +136,9 @@ export function Navbar() {
             animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
             exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
             transition={{ duration: 0.45, ease: [0.19, 1, 0.22, 1] }}
-            className="fixed inset-0 z-[135] flex flex-col justify-center gap-[34px]
-                       bg-bg/95 px-[var(--gutter)] pb-10 pt-24 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 z-[135] flex flex-col justify-center gap-7
+                       overflow-y-auto overscroll-contain bg-bg/95 px-[var(--gutter)]
+                       pb-8 pt-20 backdrop-blur-xl lg:hidden"
           >
             <nav aria-label="Sections" className="flex flex-col gap-0.5">
               {navigation.map((item, i) => (
@@ -148,9 +149,9 @@ export function Navbar() {
                   initial={{ opacity: 0, y: 22 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.06 + i * 0.04, ease: [0.19, 1, 0.22, 1] }}
-                  className="flex items-baseline gap-4 border-b border-line-soft py-3
-                             font-display text-[clamp(2rem,10vw,3.2rem)] font-extrabold
-                             tracking-[-0.035em]"
+                  className="flex items-baseline gap-4 border-b border-line-soft py-2.5
+                             font-display text-[clamp(1.6rem,7vw,2.6rem)] font-extrabold
+                             leading-[1.05] tracking-[-0.035em]"
                 >
                   <span className="mono-label shrink-0 text-[0.62rem] text-accent">
                     {String(i + 1).padStart(2, '0')}

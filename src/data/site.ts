@@ -43,7 +43,17 @@ export const site = {
 
   /** Read from the environment so you never commit a secret or a stale URL. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://example.com',
-  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? '',
+
+  /**
+   * Contact form delivery, via Web3Forms — enquiries land in the inbox the key
+   * is registered to. The access key is public by design: it identifies the
+   * form, not the account, so it belongs in client code. Spam filtering and
+   * the recipient address are managed in the Web3Forms dashboard.
+   * Both values can be overridden from the environment.
+   */
+  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? 'https://api.web3forms.com/submit',
+  formAccessKey:
+    process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? 'da99a1ce-05a9-4819-bf3f-45c3459d6ff1',
   githubUser: process.env.NEXT_PUBLIC_GITHUB_USER ?? 'nikkhil-11',
 } as const;
 

@@ -249,14 +249,15 @@ body.cur-on .cur-lbl{opacity:1}
 
 .sheet{position:fixed;inset:0;z-index:135;background:rgba(8,9,13,.96);
   backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  display:flex;flex-direction:column;justify-content:center;gap:34px;padding:96px var(--gut) 40px;
+  display:flex;flex-direction:column;justify-content:center;gap:28px;padding:80px var(--gut) 32px;
+  overflow-y:auto;overscroll-behavior:contain;
   animation:sheetIn .45s var(--ease) both}
 .sheet[hidden]{display:none}
 @keyframes sheetIn{from{opacity:0;clip-path:inset(0 0 100% 0)}}
 .sheet-nav{display:flex;flex-direction:column;gap:2px}
-.sheet-nav a{display:flex;align-items:baseline;gap:16px;padding:12px 0;
-  font-family:var(--display);font-weight:800;font-size:clamp(2rem,10vw,3.2rem);font-stretch:108%;
-  letter-spacing:-.035em;border-bottom:1px solid var(--border-2);
+.sheet-nav a{display:flex;align-items:baseline;gap:16px;padding:10px 0;
+  font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,7vw,2.6rem);font-stretch:108%;
+  line-height:1.05;letter-spacing:-.035em;border-bottom:1px solid var(--border-2);
   animation:sheetItem .5s var(--ease) both}
 .sheet-nav a span{color:var(--accent);font-size:.62rem;flex:0 0 auto}
 .sheet-nav a:nth-child(1){animation-delay:.06s}.sheet-nav a:nth-child(2){animation-delay:.1s}
@@ -1495,8 +1496,8 @@ html.anim .rv.in{opacity:1;transform:none;
       </button>
 
       <p class="form-status" id="status" role="status" aria-live="polite"></p>
-      <p class="note mono">Front end only. Point <b>FORM_ENDPOINT</b> at your handler to deliver for real —
-        until then nothing leaves the page and it won't pretend otherwise.</p>
+      <p class="note mono">Goes straight to my inbox. Your address is used to reply,
+        nothing else — no list, no forwarding.</p>
     </form>
   </div>
 </section>
@@ -1758,7 +1759,10 @@ html.anim .rv.in{opacity:1;transform:none;
 var SITE = {
   careerStart: '2025-07-01',         // experience counts forward from here
   email: 'hello@example.com',
-  formEndpoint: '',                 // e.g. 'https://formspree.io/f/xxxx'
+  // Web3Forms. The access key is public by design — it identifies the form,
+  // not the account — so it is safe in client-side code.
+  formEndpoint: 'https://api.web3forms.com/submit',
+  formAccessKey: 'da99a1ce-05a9-4819-bf3f-45c3459d6ff1',
   githubUser: '',                   // e.g. 'nikhildev'
   links: {
     demo:     '',                   // per-project overrides live in CASES
@@ -2543,13 +2547,13 @@ var CASES = {
       send.removeAttribute('aria-busy');
     };
 
-    if(!SITE.formEndpoint){
+    if(!SITE.formEndpoint || !SITE.formAccessKey){
       // No endpoint configured. Say so plainly rather than faking a success.
       setTimeout(function(){
         finish();
         setStatus('ok',
           '<b>Validated — but not sent.</b><br>No delivery endpoint is configured yet, so ' +
-          'nothing left this page. Set <b>SITE.formEndpoint</b> to go live, or copy the ' +
+          'nothing left this page. Set <b>SITE.formAccessKey</b> to go live, or copy the ' +
           'message and email it to ' + SITE.email + '.' +
           '<br><button type="button" id="copyMsg">Copy message</button>');
         var cb = $('#copyMsg');
@@ -2570,10 +2574,22 @@ var CASES = {
     fetch(SITE.formEndpoint, {
       method:'POST',
       headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({
+        access_key: SITE.formAccessKey,
+        subject:    'Portfolio enquiry — ' + payload.subject,
+        from_name:  payload.name + ' (nikhil.dev)',
+        replyto:    payload.email,
+        name:       payload.name,
+        email:      payload.email,
+        message:    payload.message,
+        botcheck:   ''
+      })
     }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(d){
+        if(!r.ok || !d.success) throw new Error(d.message || ('status ' + r.status));
+      });
+    }).then(function(){
       finish();
-      if(!r.ok) throw new Error('status ' + r.status);
       form.reset();
       FIELDS.forEach(function(n){ wrapOf(n).classList.remove('is-bad'); });
       setStatus('ok','<b>Message sent.</b><br>Thanks — I\'ll come back to you soon.');

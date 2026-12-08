@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 
 import { Button } from '@/components/ui/Button';
 import { ExternalLink } from '@/components/ui/ExternalLink';
 import { ScrollReveal } from '@/components/animations/ScrollReveal';
+import { SuccessModal, originFrom, type Origin } from '@/components/ui/SuccessModal';
 import { toast } from '@/components/ui/Toast';
 import { site } from '@/data/site';
 import { cn } from '@/lib/utils';
@@ -39,6 +40,15 @@ export function Contact() {
   });
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
+  /**
+   * Set only on a real delivery. `sent` outlives `sentOpen` on purpose — the
+   * dialog keeps its wording while it animates back out.
+   */
+  const [sent, setSent] = useState<
+    { name: string; subject: string; origin: Origin } | null
+  >(null);
+  const [sentOpen, setSentOpen] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const set = (f: Field, v: string) => {
     setValues((prev) => ({ ...prev, [f]: v }));
@@ -74,13 +84,13 @@ export function Contact() {
     setStatus({ kind: 'sending' });
 
     // No endpoint configured: say so plainly rather than faking a success.
-    if (!site.formEndpoint) {
+    if (!site.formEndpoint || !site.formAccessKey) {
       await new Promise((r) => setTimeout(r, 650));
       setStatus({
         kind: 'ok',
         message:
           'Validated — but not sent. No delivery endpoint is configured, so nothing ' +
-          `left this page. Set NEXT_PUBLIC_FORM_ENDPOINT to go live, or copy the message and email it to ${site.email}.`,
+          `left this page. Set NEXT_PUBLIC_WEB3FORMS_KEY to go live, or copy the message and email it to ${site.email}.`,
         copy:
           `From: ${values.name} <${values.email}>\nSubject: ${values.subject}\n\n${values.message}`,
       });
@@ -91,11 +101,34 @@ export function Contact() {
       const res = await fetch(site.formEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(values),
+        body: JSON.stringify({
+          access_key: site.formAccessKey,
+          // What the notification email shows in its own headers.
+          subject: `Portfolio enquiry — ${values.subject}`,
+          from_name: `${values.name} (nikhil.dev)`,
+          replyto: values.email.trim(),
+          // The enquiry itself.
+          name: values.name.trim(),
+          email: values.email.trim(),
+          message: values.message.trim(),
+          // Web3Forms' own honeypot, alongside the one above.
+          botcheck: '',
+        }),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      const data: { success?: boolean; message?: string } = await res
+        .json()
+        .catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.message ?? String(res.status));
+      // The dialog carries the confirmation, so the inline bar stays out of its way.
+      setSent({
+        name: values.name.trim(),
+        subject: values.subject.trim(),
+        // Measured here, while the form is still where the visitor left it.
+        origin: originFrom(formRef.current),
+      });
+      setSentOpen(true);
       setValues({ name: '', email: '', subject: '', message: '' });
-      setStatus({ kind: 'ok', message: "Message sent. Thanks — I'll come back to you soon." });
+      setStatus({ kind: 'idle' });
     } catch {
       setStatus({
         kind: 'error',
@@ -222,6 +255,7 @@ export function Contact() {
 
         <ScrollReveal delay={0.1}>
           <form
+            ref={formRef}
             onSubmit={onSubmit}
             noValidate
             className="flex flex-col gap-4 rounded-[22px] border border-line
@@ -324,14 +358,32 @@ export function Contact() {
             </p>
 
             <p className="mono-label text-[0.58rem] text-muted opacity-60">
-              Front end only. Point{' '}
-              <b className="font-mono font-medium text-violet">NEXT_PUBLIC_FORM_ENDPOINT</b>{' '}
-              at your handler to deliver for real — until then nothing leaves the page
-              and it won&apos;t pretend otherwise.
+              {site.formEndpoint && site.formAccessKey ? (
+                <>
+                  Goes straight to my inbox. Your address is used to reply, nothing
+                  else — no list, no forwarding.
+                </>
+              ) : (
+                <>
+                  Front end only. Set{' '}
+                  <b className="font-mono font-medium text-violet">NEXT_PUBLIC_WEB3FORMS_KEY</b>{' '}
+                  to deliver for real — until then nothing leaves the page and it
+                  won&apos;t pretend otherwise.
+                </>
+              )}
             </p>
           </form>
         </ScrollReveal>
       </div>
+
+      <SuccessModal
+        open={sentOpen}
+        onClose={() => setSentOpen(false)}
+        anchorRef={formRef}
+        origin={sent?.origin ?? { x: 0, y: 0, scale: 0.9 }}
+        name={sent?.name ?? ''}
+        subject={sent?.subject ?? ''}
+      />
     </section>
   );
 }

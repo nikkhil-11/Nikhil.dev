@@ -43,7 +43,8 @@ to put your own content on this site.
 | Variable | Effect when empty |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Metadata and the sitemap fall back to `example.com` |
-| `NEXT_PUBLIC_FORM_ENDPOINT` | The contact form validates, then says plainly that nothing was sent |
+| `NEXT_PUBLIC_WEB3FORMS_KEY` | Falls back to the Web3Forms key in `src/data/site.ts` — enquiries still deliver |
+| `NEXT_PUBLIC_FORM_ENDPOINT` | Falls back to `https://api.web3forms.com/submit` |
 | `NEXT_PUBLIC_GITHUB_USER` | The activity panels stay in their "awaiting API" state |
 
 ## Two rules this codebase keeps
@@ -105,5 +106,7 @@ src/
 2. Fill in `site.links` and the timeline brackets.
 3. Add a portrait (4:5) and real project screenshots.
 4. Add an Open Graph image at `public/og.png` and reference it in `layout.tsx`.
-5. Point the contact form at a real handler.
+5. Confirm contact enquiries arrive: the form posts to Web3Forms with the access key
+   in `src/data/site.ts`. Change the recipient address, autoresponder and spam
+   settings in the Web3Forms dashboard, not in this repo.
 # Nikhil.dev
