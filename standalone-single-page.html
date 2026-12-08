@@ -502,7 +502,6 @@ html.anim .rv.in{opacity:1;transform:none;
           <div><dt class="mono">Core stack</dt><dd>MERN + Next.js + TypeScript</dd></div>
           <div><dt class="mono">Databases</dt><dd>PostgreSQL · MongoDB</dd></div>
           <div><dt class="mono">Experience</dt><dd data-tenure="since">1 yr 5 mos (since Jul 2025)</dd></div>
-          <div><dt class="mono">Timezone</dt><dd><span class="ph">[your timezone]</span></dd></div>
         </dl>
       </aside>
 
@@ -1450,10 +1449,6 @@ html.anim .rv.in{opacity:1;transform:none;
           <span class="mono">LinkedIn</span>
           <a class="chan-a" href="#" data-link="" data-kind="linkedin">linkedin.com/in/<span class="ph">[handle]</span></a>
         </li>
-        <li>
-          <span class="mono">Elsewhere</span>
-          <a class="chan-a" href="#" data-link="" data-kind="x">x.com/<span class="ph">[handle]</span></a>
-        </li>
       </ul>
       <p class="note mono">Placeholder addresses — swap them in the site data and every link updates.</p>
     </div>
@@ -1611,7 +1606,6 @@ html.anim .rv.in{opacity:1;transform:none;
         <p class="mono foot-h">Elsewhere</p>
         <a href="#" data-link="" data-kind="repo">GitHub</a>
         <a href="#" data-link="" data-kind="linkedin">LinkedIn</a>
-        <a href="#" data-link="" data-kind="x">X</a>
         <a href="mailto:hello@example.com">Email</a>
       </div>
 
@@ -1770,7 +1764,6 @@ var SITE = {
     demo:     '',                   // per-project overrides live in CASES
     repo:     '',                   // https://github.com/<user>
     linkedin: '',                   // https://linkedin.com/in/<handle>
-    x:        '',                   // https://x.com/<handle>
     profile:  ''                    // https://github.com/<user>
   }
 };
@@ -1794,7 +1787,7 @@ function toast(html){
 
 /* ── 3. LINK WIRING — real href when set, honest toast when not ──────────── */
 var KIND_LABEL = { demo:'Live demo URL', repo:'GitHub URL', linkedin:'LinkedIn URL',
-                   x:'X / social URL', profile:'GitHub profile URL' };
+                   profile:'GitHub profile URL' };
 function wireLinks(root){
   $$('[data-kind]', root).forEach(function(a){
     var kind = a.getAttribute('data-kind');

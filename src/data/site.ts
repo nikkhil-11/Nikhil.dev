@@ -27,20 +27,24 @@ export const site = {
     { label: 'Based in', value: 'Mohali, India' },
   ],
 
-  email: 'hello@example.com',
+  email: '14142.nikhil@gmail.com',
 
-  /** Fill these in. Empty = the UI says so instead of pretending. */
+  /** Digits only, for the tel: href. `phoneLabel` is what visitors read. */
+  phone: '+918544993278',
+  phoneLabel: '+91 85449 93278',
+
+  /** Empty = the UI says so instead of pretending. */
   links: {
-    github: '',
+    github: 'https://github.com/nikkhil-11',
+    /** TODO: needs the public URL, linkedin.com/in/<your-handle>. */
     linkedin: '',
-    x: '',
     resume: '',
   },
 
   /** Read from the environment so you never commit a secret or a stale URL. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://example.com',
   formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? '',
-  githubUser: process.env.NEXT_PUBLIC_GITHUB_USER ?? '',
+  githubUser: process.env.NEXT_PUBLIC_GITHUB_USER ?? 'nikkhil-11',
 } as const;
 
 export const about = {
@@ -55,7 +59,6 @@ export const about = {
     { label: 'Databases', value: 'PostgreSQL · MongoDB' },
     /** Derived from CAREER_START in src/lib/tenure.ts — never edit by hand. */
     { label: 'Experience', value: `${formatTenure()} (since ${startedLabel()})` },
-    { label: 'Timezone', value: 'IST (UTC+5:30)' },
   ],
   creeds: [
     {

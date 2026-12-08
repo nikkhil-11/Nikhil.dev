@@ -65,10 +65,13 @@ export function Footer() {
             <p className="mono-label mb-1.5 text-muted opacity-70">Elsewhere</p>
             <ExternalLink href={site.links.github} kind="GitHub URL">GitHub</ExternalLink>
             <ExternalLink href={site.links.linkedin} kind="LinkedIn URL">LinkedIn</ExternalLink>
-            <ExternalLink href={site.links.x} kind="X / social URL">X</ExternalLink>
             <a href={`mailto:${site.email}`}
                className="text-[0.9rem] text-muted transition-colors hover:text-accent">
               Email
+            </a>
+            <a href={`tel:${site.phone}`}
+               className="text-[0.9rem] text-muted transition-colors hover:text-accent">
+              Phone
             </a>
           </div>
 

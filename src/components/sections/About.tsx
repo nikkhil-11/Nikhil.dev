@@ -1,5 +1,7 @@
 import Image from 'next/image';
 
+import portrait from '@/assets/portrait.jpg';
+
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ScrollReveal } from '@/components/animations/ScrollReveal';
 import { Fillable } from '@/components/ui/Placeholder';
@@ -29,9 +31,11 @@ export function About() {
                              [background:linear-gradient(165deg,rgba(21,24,33,0.95),rgba(16,18,24,0.5))]"
                 >
                   <Image
-                    src="/portrait.jpg"
+                    src={portrait}
                     alt="Portrait of Nikhil"
                     fill
+                    priority
+                    placeholder="blur"
                     sizes="(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 90vw"
                     className="object-cover object-[50%_22%] transition-transform duration-700
                                ease-out group-hover:scale-[1.03]"

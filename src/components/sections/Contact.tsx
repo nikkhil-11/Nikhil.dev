@@ -177,10 +177,31 @@ export function Contact() {
                 </button>
               </li>
 
+              <li className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 border-b
+                             border-line-soft py-3.5">
+                <span className="mono-label w-full shrink-0 text-muted sm:w-[5.6rem]">Phone</span>
+                <a href={`tel:${site.phone}`}
+                   className="text-[0.95rem] font-medium transition-colors hover:text-accent">
+                  {site.phoneLabel}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard?.writeText(site.phoneLabel)
+                      .then(() => toast({ title: 'Copied', body: site.phoneLabel }))
+                      .catch(() => toast({ title: 'Copy blocked', body: site.phoneLabel }));
+                  }}
+                  className="mono-label rounded-full border border-line px-[11px] py-1.5
+                             text-[0.56rem] text-muted transition-colors hover:border-accent
+                             hover:text-accent sm:ml-auto"
+                >
+                  Copy
+                </button>
+              </li>
+
               {([
                 ['GitHub', site.links.github, 'GitHub URL', 'github.com/[username]'],
                 ['LinkedIn', site.links.linkedin, 'LinkedIn URL', 'linkedin.com/in/[handle]'],
-                ['Elsewhere', site.links.x, 'X / social URL', 'x.com/[handle]'],
               ] as const).map(([label, href, kind, display]) => (
                 <li key={label}
                     className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 border-b
@@ -196,9 +217,6 @@ export function Contact() {
               ))}
             </ul>
 
-            <p className="mono-label mt-[18px] text-[0.58rem] text-muted opacity-60">
-              Placeholder addresses — swap them in src/data/site.ts and every link updates.
-            </p>
           </ScrollReveal>
         </div>
 
